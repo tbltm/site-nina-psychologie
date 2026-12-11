@@ -1,0 +1,57 @@
+export const locales = ['uk', 'ru', 'en'] as const;
+export type Locale = (typeof locales)[number];
+export const defaultLocale: Locale = 'uk';
+
+/** Nom de chaque langue, écrit dans cette langue (pour le sélecteur). */
+export const localeNames: Record<Locale, string> = {
+  uk: 'Українська',
+  ru: 'Русский',
+  en: 'English',
+};
+
+/** Code utilisé dans hreflang et og:locale. */
+export const hreflang: Record<Locale, string> = { uk: 'uk', ru: 'ru', en: 'en' };
+export const ogLocale: Record<Locale, string> = { uk: 'uk_UA', ru: 'ru_RU', en: 'en_US' };
+
+/** Pages du site : la clé est aussi le slug d'URL ('' = accueil). */
+export const pages = ['', 'about', 'services', 'pricing', 'contact', 'legal'] as const;
+export type PageKey = (typeof pages)[number];
+
+/** Libellés d'interface. Les textes des pages sont dans src/content/pages. */
+export const ui = {
+  uk: {
+    nav: { '': 'Головна', about: 'Про мене', services: 'Супровід', pricing: 'Ціни', contact: 'Контакти', legal: 'Правова інформація' },
+    cta: 'Записатися на консультацію',
+    telegram: 'Написати в Telegram',
+    skip: 'Перейти до змісту',
+    languages: 'Мова',
+    form: { name: "Ім'я", email: 'Email', message: 'Повідомлення', send: 'Надіслати', privacy: 'Не вказуйте медичних даних у цьому повідомленні.' },
+  },
+  ru: {
+    nav: { '': 'Главная', about: 'Обо мне', services: 'Сопровождение', pricing: 'Цены', contact: 'Контакты', legal: 'Правовая информация' },
+    cta: 'Записаться на консультацию',
+    telegram: 'Написать в Telegram',
+    skip: 'Перейти к содержанию',
+    languages: 'Язык',
+    form: { name: 'Имя', email: 'Email', message: 'Сообщение', send: 'Отправить', privacy: 'Пожалуйста, не указывайте медицинские данные в этом сообщении.' },
+  },
+  en: {
+    nav: { '': 'Home', about: 'About', services: 'Support', pricing: 'Fees', contact: 'Contact', legal: 'Legal notice' },
+    cta: 'Book a session',
+    telegram: 'Message on Telegram',
+    skip: 'Skip to content',
+    languages: 'Language',
+    form: { name: 'Name', email: 'Email', message: 'Message', send: 'Send', privacy: 'Please do not include health information in this message.' },
+  },
+} satisfies Record<Locale, unknown>;
+
+/** Coordonnées : à compléter. */
+export const contact = {
+  telegram: 'https://t.me/TODO',
+  bookingUrl: 'https://cal.com/TODO',
+  email: 'TODO@example.com',
+};
+
+export function pageUrl(lang: Locale, page: PageKey): string {
+  return page === '' ? `/${lang}/` : `/${lang}/${page}/`;
+}

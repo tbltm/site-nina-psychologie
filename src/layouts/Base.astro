@@ -1,0 +1,144 @@
+---
+import { locales, localeNames, hreflang, ogLocale, ui, pages, pageUrl, contact, defaultLocale, type Locale, type PageKey } from '../i18n/config';
+
+interface Props {
+  lang: Locale;
+  page: PageKey;
+  title: string;
+  description: string;
+  faq?: { q: string; a: string }[];
+}
+const { lang, page, title, description, faq } = Astro.props;
+const t = ui[lang];
+const site = Astro.site!;
+const abs = (path: string) => new URL(path, site).href;
+const canonical = abs(pageUrl(lang, page));
+
+// Données structurées schema.org (JSON-LD), lues par Google, Bing et les assistants.
+const personId = abs('/#person');
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Person',
+    '@id': personId,
+    name: 'Nina TODO',
+    jobTitle: 'TODO',
+    knowsLanguage: ['uk', 'ru', 'en'],
+    url: abs(pageUrl(lang, '')),
+    sameAs: [contact.telegram],
+  },
+  {
+    '@type': 'ProfessionalService',
+    '@id': abs('/#service'),
+    name: 'TODO',
+    provider: { '@id': personId },
+    availableLanguage: ['uk', 'ru', 'en'],
+    areaServed: 'Worldwide',
+    url: abs(pageUrl(lang, '')),
+  },
+  {
+    '@type': 'WebPage',
+    '@id': canonical,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: hreflang[lang],
+    about: { '@id': personId },
+  },
+];
+if (page !== '') {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.nav[''], item: abs(pageUrl(lang, '')) },
+      { '@type': 'ListItem', position: 2, name: t.nav[page], item: canonical },
+    ],
+  });
+}
+if (faq?.length) {
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  });
+}
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+const nav = pages.filter((p) => p !== 'legal');
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {locales.map((l) => <link rel="alternate" hreflang={hreflang[l]} href={abs(pageUrl(l, page))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(pageUrl(defaultLocale, page))} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {locales.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" set:html={jsonLd} />
+    <style is:global>
+      :root { --ink: #1f2a2e; --muted: #56656b; --bg: #fbf9f6; --accent: #2f6f6a; --radius: 10px; color-scheme: light; }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body { margin: 0; font: 1.0625rem/1.65 system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif; color: var(--ink); background: var(--bg); }
+      a { color: var(--accent); }
+      .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+      .skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem; }
+      header { border-bottom: 1px solid #e6e1da; }
+      header .wrap { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; justify-content: space-between; padding-block: .9rem; }
+      header nav ul, .langs { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; margin: 0; padding: 0; }
+      header nav a, .langs a { text-decoration: none; color: var(--ink); }
+      [aria-current='page'] { font-weight: 600; text-decoration: underline; text-underline-offset: .3em; }
+      main { padding-block: 2.5rem 3.5rem; }
+      h1 { font-size: clamp(1.75rem, 4vw, 2.4rem); line-height: 1.2; margin: 0 0 1.25rem; }
+      h2 { font-size: 1.35rem; margin-top: 2.25rem; }
+      .cta { display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0; }
+      .btn { display: inline-block; padding: .75rem 1.2rem; border-radius: var(--radius); background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+      .btn.alt { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+      form { display: grid; gap: .9rem; margin-top: 1.5rem; }
+      label { display: grid; gap: .3rem; font-weight: 600; }
+      input, textarea { font: inherit; padding: .65rem .75rem; border: 1px solid #cfc8bf; border-radius: var(--radius); background: #fff; }
+      footer { border-top: 1px solid #e6e1da; padding-block: 1.5rem; color: var(--muted); font-size: .9rem; }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header>
+      <div class="wrap">
+        <nav aria-label="Menu">
+          <ul>
+            {nav.map((p) => (
+              <li><a href={pageUrl(lang, p)} aria-current={p === page ? 'page' : undefined}>{t.nav[p]}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <ul class="langs" aria-label={t.languages}>
+          {locales.map((l) => (
+            <li><a href={pageUrl(l, page)} hreflang={hreflang[l]} lang={l} aria-current={l === lang ? 'page' : undefined}>{localeNames[l]}</a></li>
+          ))}
+        </ul>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+      <div class="cta">
+        <a class="btn" href={contact.bookingUrl} rel="noopener">{t.cta}</a>
+        <a class="btn alt" href={contact.telegram} rel="noopener">{t.telegram}</a>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} Nina TODO</span>
+        <a href={pageUrl(lang, 'legal')}>{t.nav.legal}</a>
+      </div>
+    </footer>
+  </body>
+</html>

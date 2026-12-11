@@ -1,0 +1,18 @@
+---
+// Page racine de secours : l'hébergeur redirige normalement « / » vers « /uk/ » (voir public/_redirects).
+import { locales, localeNames, pageUrl } from '../i18n/config';
+---
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <meta http-equiv="refresh" content="0; url=/uk/" />
+    <link rel="canonical" href={new URL('/uk/', Astro.site).href} />
+    <title>Nina TODO</title>
+  </head>
+  <body>
+    <ul>{locales.map((l) => <li><a href={pageUrl(l, '')} lang={l}>{localeNames[l]}</a></li>)}</ul>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { locales, pages, ui, type Locale, type PageKey } from '../../i18n/config';
+
+export function getStaticPaths() {
+  return locales.flatMap((lang) =>
+    pages.map((page) => ({ params: { lang, page: page || undefined }, props: { lang, page } })),
+  );
+}
+
+const { lang, page } = Astro.props as { lang: Locale; page: PageKey };
+const entry = await getEntry('pages', `${lang}/${page || 'home'}`);
+if (!entry) throw new Error(`Contenu manquant : src/content/pages/${lang}/${page || 'home'}.md`);
+const { Content } = await render(entry);
+const { title, description, heading, faq } = entry.data;
+const f = ui[lang].form;
+---
+<Base lang={lang} page={page} title={title} description={description} faq={faq}>
+  <h1>{heading}</h1>
+  <Content />
+  {faq?.length && (
+    <section>
+      {faq.map((item) => (<><h2>{item.q}</h2><p>{item.a}</p></>))}
+    </section>
+  )}
+  {page === 'contact' && (
+    <form method="post" action="TODO-form-endpoint">
+      <label>{f.name}<input name="name" autocomplete="name" required /></label>
+      <label>{f.email}<input name="email" type="email" autocomplete="email" required /></label>
+      <label>{f.message}<textarea name="message" rows="5" required></textarea></label>
+      <small>{f.privacy}</small>
+      <button class="btn" type="submit">{f.send}</button>
+    </form>
+  )}
+</Base>

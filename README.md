@@ -1,0 +1,32 @@
+# Site de Nina
+
+Site vitrine multilingue (ukrainien, russe, anglais), construit avec [Astro](https://astro.build) : HTML statique, aucun JavaScript côté visiteur.
+
+## Commandes
+
+```sh
+npm install      # une seule fois
+npm run dev      # aperçu local sur http://localhost:4321/uk/
+npm run build    # génère le site dans dist/
+```
+
+## Où modifier quoi
+
+| Quoi | Où |
+| --- | --- |
+| Textes des pages | `src/content/pages/<langue>/<page>.md` (titre, description, contenu, FAQ) |
+| Menu, boutons, libellés | `src/i18n/config.ts` |
+| Liens Telegram, agenda, email | `contact` dans `src/i18n/config.ts` |
+| Nom de domaine | `SITE` dans `astro.config.mjs` |
+| En-tête SEO, données structurées, mise en page | `src/layouts/Base.astro` |
+
+## SEO et GEO déjà en place
+
+- Une URL par langue (`/uk/`, `/ru/`, `/en/`), balises `hreflang` croisées + `x-default`, `canonical`.
+- `sitemap-index.xml` multilingue, `robots.txt` ouvert aux moteurs et aux assistants, `llms.txt` généré depuis le contenu.
+- JSON-LD schema.org : `Person`, `ProfessionalService`, `WebPage`, `BreadcrumbList`, `FAQPage` (si la page a une FAQ).
+- Aucune police ni script externe ; CSS intégré dans chaque page.
+
+## Reste à faire
+
+Les `TODO` dans le code et le contenu : nom, domaine, liens, textes, service de formulaire, interface d'édition pour Nina.
