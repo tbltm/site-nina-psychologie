@@ -259,11 +259,8 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .split .more a { font-weight: 500; }
       .portrait { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-quote); }
       .placeholder { background: linear-gradient(160deg, #e9e2d6, #dcd3c5); }
-      /* Citation sur image (version A) : pleine largeur, texte centré, voile sombre au centre. */
-      .qfull { position: relative; overflow: hidden; display: grid; place-items: center; min-height: clamp(480px, 52vw, 680px); padding: 5rem 1.5rem; background: #0d120f; color: #fff; text-align: center; }
-      .qfull img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-      .qfull::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(8,12,10,.58), rgba(8,12,10,.18) 70%); }
-      @media (max-width: 700px) { .qfull::after { background: rgba(8,12,10,.5); } }
+      /* Citation : bande pleine largeur en vert sauge, texte centré (image retirée en attendant la nouvelle DA). */
+      .qfull { position: relative; overflow: hidden; display: grid; place-items: center; padding: var(--space) 1.5rem; background: var(--accent); color: #fff; text-align: center; }
       .qfull-in { position: relative; z-index: 1; margin: 0; max-width: 54rem; }
       .qfull .eyebrow { color: #fff; }
       .qfull .eyebrow::before { background: #e9b48a; }
