@@ -7,6 +7,8 @@ import '@fontsource/inter/cyrillic-400.css';
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/cyrillic-500.css';
 import SocialIcon from '../components/SocialIcon.astro';
+import Icon from '../components/Icon.astro';
+import { getEntry } from 'astro:content';
 import { preview, locales, hreflang, ogLocale, ui, pages, pageUrl, contact, defaultLocale, type Locale, type PageKey } from '../i18n/config';
 
 interface Props {
@@ -71,6 +73,8 @@ if (faq?.length) {
 const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 const nav = pages.filter((p) => p !== 'legal');
 const isHome = page === '';
+// Sous-menu « Accompagnement » : les thèmes viennent de la page d'accueil de la langue.
+const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [];
 ---
 <!doctype html>
 <html lang={lang}>
@@ -121,13 +125,34 @@ const isHome = page === '';
       .sand { background: var(--sand); }
       .skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 10; }
 
-      header .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; padding-block: 1.5rem; }
-      .brand { font-family: var(--serif); font-size: 1.35rem; color: var(--ink); text-decoration: none; }
-      header nav ul, .langs { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
-      header nav a, .langs a { text-decoration: none; color: var(--text); font-size: .95rem; }
-      header nav a:hover, .langs a:hover { color: var(--ink); }
-      .langs a { font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
-      [aria-current='page'] { color: var(--ink) !important; font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent); }
+      .bar { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; padding-block: 1.25rem; }
+      .brand { font-family: var(--serif); font-size: 1.45rem; color: var(--ink); text-decoration: none; }
+      .bar-right { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+      .menu { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; list-style: none; margin: 0; padding: 0; }
+      .menu > li > a { display: inline-flex; align-items: center; gap: .35rem; padding-block: .5rem; text-decoration: none; color: var(--text); font-size: .95rem; }
+      .menu > li > a:hover { color: var(--ink); }
+      .menu [aria-current='page'] { color: var(--ink); font-weight: 500; }
+      .menu .hl { color: var(--accent); font-weight: 500; }
+      .chev { opacity: .6; transition: transform .15s; }
+      .has-sub { position: relative; }
+      .sub { position: absolute; z-index: 20; top: 100%; left: -1rem; min-width: 21rem; list-style: none; margin: 0; padding: .5rem; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 16px 40px rgba(31, 42, 35, .1); opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .15s, transform .15s, visibility .15s; }
+      .has-sub:hover .sub, .has-sub:focus-within .sub { opacity: 1; visibility: visible; transform: none; }
+      .has-sub:hover .chev, .has-sub:focus-within .chev { transform: rotate(180deg); }
+      .sub a { white-space: nowrap; display: flex; align-items: center; gap: .75rem; padding: .65rem .75rem; border-radius: 12px; text-decoration: none; color: var(--ink); font-size: .92rem; }
+      .sub a:hover, .sub a:focus-visible { background: var(--sand); }
+      .sub .icon { width: 20px; height: 20px; color: var(--accent); flex: none; }
+      .sep { width: 1px; height: 1.6rem; background: var(--line); }
+      .langs { display: flex; gap: 2px; list-style: none; margin: 0; padding: 3px; background: #fff; border: 1px solid var(--line); border-radius: 999px; }
+      .langs a { display: block; padding: .3rem .7rem; border-radius: 999px; text-decoration: none; color: var(--text); font-size: .78rem; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; }
+      .langs a:hover { color: var(--ink); }
+      .langs a[aria-current] { background: var(--accent); color: #fff; }
+      @media (max-width: 960px) {
+        .sep, .sub, .chev { display: none; }
+        .bar-right { display: contents; }
+        .langs { order: 1; margin-left: auto; }
+        .bar nav { order: 2; width: 100%; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--line); padding-top: .5rem; }
+        .menu { flex-wrap: nowrap; gap: 1.25rem; white-space: nowrap; }
+      }
 
       .btns { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
       .btn { display: inline-block; padding: .9rem 1.5rem; border-radius: var(--r-btn); background: var(--accent); color: #fff; text-decoration: none; font-weight: 500; border: 1px solid var(--accent); }
@@ -204,7 +229,7 @@ const isHome = page === '';
       details p { margin: .75rem 0 0; }
       .trust { font-size: .85rem; color: var(--muted); }
       .head-cta { padding: .6rem 1.1rem; font-size: .9rem; }
-      @media (max-width: 760px) { .head-cta { display: none; } }
+      @media (max-width: 960px) { .head-cta { display: none; } }
       /* « How it works » : colonnes numérotées sur bande sauge foncée, filet au-dessus de chaque étape. */
       .deep .eyebrow { color: #e9d9c3; }
       h2.big { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 1rem; }
@@ -234,22 +259,37 @@ const isHome = page === '';
   <body>
     <a class="skip" href="#main">{t.skip}</a>
     <header class={isHome ? 'sand' : undefined}>
-        <div class="wrap">
-          <a class="brand" href={pageUrl(lang, '')}>Nina</a>
+      <div class="wrap bar">
+        <a class="brand" href={pageUrl(lang, '')}>Nina</a>
+        <div class="bar-right">
           <nav aria-label="Menu">
-            <ul>
-              {nav.filter((p) => p !== '').map((p) => (
-                <li><a href={pageUrl(lang, p)} aria-current={p === page ? 'page' : undefined}>{t.nav[p]}</a></li>
-              ))}
+            <ul class="menu">
+              <li><a href={pageUrl(lang, 'about')} aria-current={page === 'about' ? 'page' : undefined}>{t.nav.about}</a></li>
+              <li class="has-sub">
+                <a href={pageUrl(lang, 'services')} aria-current={page === 'services' ? 'page' : undefined}>{t.nav.services}<svg class="chev" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                {topics.length > 0 && (
+                  <ul class="sub">
+                    {topics.map((topic) => (
+                      <li><a href={pageUrl(lang, 'services')}><Icon name={topic.icon} /><span>{topic.title}</span></a></li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+              <li><a href={pageUrl(lang, 'pricing')} aria-current={page === 'pricing' ? 'page' : undefined}>{t.nav.pricing}</a></li>
+              <li><a href={pageUrl(lang, 'contact')} aria-current={page === 'contact' ? 'page' : undefined}>{t.nav.contact}</a></li>
+              <li><a class="hl" href={contact.telegram} rel="noopener">Telegram</a></li>
             </ul>
           </nav>
+          <span class="sep" aria-hidden="true"></span>
           <ul class="langs" aria-label={t.languages}>
             {locales.map((l) => (
-              <li><a href={pageUrl(l, page)} hreflang={hreflang[l]} lang={l} aria-current={l === lang ? 'page' : undefined}>{l}</a></li>
+              <li><a href={pageUrl(l, page)} hreflang={hreflang[l]} lang={l} aria-current={l === lang ? 'true' : undefined}>{l}</a></li>
             ))}
           </ul>
-          <a class="btn head-cta" href={contact.bookingUrl} rel="noopener">{t.cta}</a>
+          <span class="sep hide-m" aria-hidden="true"></span>
+          <a class="btn head-cta" href={contact.bookingUrl} rel="noopener">{t.cta} <span aria-hidden="true">→</span></a>
         </div>
+      </div>
     </header>
     <main id="main">
       <slot />
