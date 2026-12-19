@@ -13,6 +13,22 @@ const pages = defineCollection({
     description: z.string().max(160),
     heading: z.string(),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
+    // Blocs propres à la page d'accueil (direction artistique « Sable et sauge »).
+    home: z
+      .object({
+        eyebrow: z.string(),
+        intro: z.string(),
+        quote: z.string(),
+        quoteNote: z.string(),
+        topicsTitle: z.string(),
+        topics: z.array(z.string()).min(1),
+        stepsTitle: z.string(),
+        steps: z.array(z.object({ title: z.string(), text: z.string() })).length(3),
+        aboutTitle: z.string(),
+        aboutText: z.string(),
+        aboutLink: z.string(),
+      })
+      .optional(),
   }),
 });
 

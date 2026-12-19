@@ -1,7 +1,20 @@
 ---
-title: "Главная | Nina TODO"
-description: "TODO : description de 150 caractères maximum pour Google et les assistants."
-heading: "Главная"
+title: "TODO"
+description: "TODO : adaptation de la version anglaise, relue par Nina."
+heading: "TODO"
+home:
+  eyebrow: "TODO"
+  intro: "TODO"
+  quote: "TODO"
+  quoteNote: "TODO"
+  topicsTitle: "TODO"
+  topics: ["TODO", "TODO", "TODO", "TODO", "TODO"]
+  stepsTitle: "TODO"
+  steps:
+    - { title: "TODO", text: "TODO" }
+    - { title: "TODO", text: "TODO" }
+    - { title: "TODO", text: "TODO" }
+  aboutTitle: "TODO"
+  aboutText: "TODO"
+  aboutLink: "TODO"
 ---
-
-TODO : texte à rédiger avec Nina.

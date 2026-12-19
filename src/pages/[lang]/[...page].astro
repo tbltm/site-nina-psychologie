@@ -1,7 +1,7 @@
 ---
 import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { locales, pages, ui, type Locale, type PageKey } from '../../i18n/config';
+import { locales, pages, ui, contact, pageUrl, type Locale, type PageKey } from '../../i18n/config';
 
 export function getStaticPaths() {
   return locales.flatMap((lang) =>
@@ -13,24 +13,74 @@ const { lang, page } = Astro.props as { lang: Locale; page: PageKey };
 const entry = await getEntry('pages', `${lang}/${page || 'home'}`);
 if (!entry) throw new Error(`Contenu manquant : src/content/pages/${lang}/${page || 'home'}.md`);
 const { Content } = await render(entry);
-const { title, description, heading, faq } = entry.data;
+const { title, description, heading, faq, home } = entry.data;
+const t = ui[lang];
 const f = ui[lang].form;
 ---
 <Base lang={lang} page={page} title={title} description={description} faq={faq}>
-  <h1>{heading}</h1>
-  <Content />
-  {faq?.length && (
-    <section>
-      {faq.map((item) => (<><h2>{item.q}</h2><p>{item.a}</p></>))}
-    </section>
-  )}
-  {page === 'contact' && (
-    <form method="post" action="TODO-form-endpoint">
-      <label>{f.name}<input name="name" autocomplete="name" required /></label>
-      <label>{f.email}<input name="email" type="email" autocomplete="email" required /></label>
-      <label>{f.message}<textarea name="message" rows="5" required></textarea></label>
-      <small>{f.privacy}</small>
-      <button class="btn" type="submit">{f.send}</button>
-    </form>
+  {home ? (
+    <>
+      <section class="sand"><div class="wrap hero">
+        <div>
+          <p class="eyebrow">{home.eyebrow}</p>
+          <h1>{heading}</h1>
+          <p class="lead">{home.intro}</p>
+          <div class="btns">
+            <a class="btn" href={contact.bookingUrl} rel="noopener">{t.cta}</a>
+            <a class="btn alt" href={contact.telegram} rel="noopener">{t.telegram}</a>
+          </div>
+        </div>
+        <figure class="quote">
+          <blockquote>{home.quote}</blockquote>
+          <p>{home.quoteNote}</p>
+        </figure>
+      </div></section>
+      <section class="band">
+        <div class="wrap">
+          <h2>{home.topicsTitle}</h2>
+          <ul class="topics">
+            {home.topics.map((topic) => (<li><a href={pageUrl(lang, 'services')}>{topic}</a></li>))}
+          </ul>
+        </div>
+      </section>
+      <section class="band sand">
+        <div class="wrap">
+          <h2>{home.stepsTitle}</h2>
+          <ol class="steps">
+            {home.steps.map((s) => (<li><h3>{s.title}</h3><p>{s.text}</p></li>))}
+          </ol>
+        </div>
+      </section>
+      <section class="band center">
+        <div class="wrap">
+          <div class="narrow">
+            <h2>{home.aboutTitle}</h2>
+            <p class="lead" style="margin-inline:auto">{home.aboutText}</p>
+            <p><a href={pageUrl(lang, 'about')}>{home.aboutLink} →</a></p>
+          </div>
+        </div>
+      </section>
+    </>
+  ) : (
+    <div class="wrap prose">
+      <div class="narrow">
+        <h1>{heading}</h1>
+        <Content />
+        {faq?.length && (
+          <section>
+            {faq.map((item) => (<><h2>{item.q}</h2><p>{item.a}</p></>))}
+          </section>
+        )}
+        {page === 'contact' && (
+          <form method="post" action="TODO-form-endpoint">
+            <label>{f.name}<input name="name" autocomplete="name" required /></label>
+            <label>{f.email}<input name="email" type="email" autocomplete="email" required /></label>
+            <label>{f.message}<textarea name="message" rows="5" required></textarea></label>
+            <small>{f.privacy}</small>
+            <button class="btn" type="submit">{f.send}</button>
+          </form>
+        )}
+      </div>
+    </div>
   )}
 </Base>
