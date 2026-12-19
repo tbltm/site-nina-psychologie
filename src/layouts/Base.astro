@@ -286,10 +286,9 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .qfull:hover .qitem, .qfull:hover .qdots span { animation-play-state: paused; }
       .qdots { display: flex; justify-content: center; gap: .5rem; margin-top: 2rem; }
       .qdots span { width: .5rem; height: .5rem; border-radius: 50%; background: rgba(255,255,255,.3); }
+      /* Animations réduites (réglage fréquent sous Windows) : les citations changent toujours, mais sans fondu. */
       @media (prefers-reduced-motion: reduce) {
-        .qitem, .qdots span { animation: none !important; }
-        .qrot .qitem:first-child { opacity: 1; }
-        .qdots { display: none; }
+        .qitem, .qdots span { animation-timing-function: steps(1, end) !important; }
       }
       .note-light { color: var(--muted); max-width: 52rem; margin-inline: auto; }
     </style>
