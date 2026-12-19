@@ -25,6 +25,7 @@ const pages = defineCollection({
         topicsTitle: z.string(),
         topicsIntro: z.string().optional(),
         topicsLink: z.string(), // ex. « Learn more »
+        topicsLimits: z.string().optional(), // ce que Nina ne prend pas en charge, affiché sous les cartes
         // icon : compass, suitcase, hourglass, knot, sprout ou leaf
         topics: z.array(z.object({ title: z.string(), text: z.string(), icon: z.string() })).min(1),
         stepsEyebrow: z.string(),

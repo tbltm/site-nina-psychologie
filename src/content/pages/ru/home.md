@@ -12,6 +12,7 @@ home:
   topicsTitle: "TODO"
   topicsIntro: "TODO"
   topicsLink: "TODO"
+  topicsLimits: "TODO"
   topics:
     - { title: "TODO", text: "TODO", icon: "compass" }
     - { title: "TODO", text: "TODO", icon: "suitcase" }

@@ -20,6 +20,7 @@ home:
   topicsTitle: "What I can help with"
   topicsIntro: "Common situations, explained simply."
   topicsLink: "Learn more"
+  topicsLimits: "What I don’t take on: emergencies and acute crises (I refer you to a psychiatrist or emergency services), children and teenagers, couples therapy and relationship dependency, severe psychiatric conditions (I work with a psychiatrist I can refer you to), deep trauma therapy and addictions."
   topics:
     - title: "Life crises and turning points"
       text: "A breakup, a loss, a change you did not choose: finding your footing again."
