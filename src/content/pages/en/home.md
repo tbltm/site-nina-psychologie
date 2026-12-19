@@ -5,6 +5,7 @@ heading: "When life feels stuck, you don't have to find the way alone"
 home:
   eyebrow: "Online · Ukrainian and Russian"
   intro: "Psychological support for people going through a difficult stage of life, at home or abroad."
+  quoteEyebrow: "You are not alone"
   quote: "“I’ve been here for years, but I still feel like I don’t belong anywhere.”"
   quoteNote: "You are not the only one. Many people who live far from home feel this way, and it can change."
   reassurance:

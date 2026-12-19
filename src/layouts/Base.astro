@@ -259,6 +259,15 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .split .more a { font-weight: 500; }
       .portrait { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-quote); }
       .placeholder { background: linear-gradient(160deg, #e9e2d6, #dcd3c5); }
+      /* Citation sur image (essai C) : grande carte arrondie, texte clair en bas à gauche. */
+      .qcard { position: relative; overflow: hidden; margin: 0; border-radius: 32px; min-height: clamp(420px, 45vw, 540px); display: grid; align-items: end; background: #0d120f; color: #fff; }
+      .qcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .qcard::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,12,10,.8), rgba(8,12,10,.1) 70%); }
+      .qcard-in { position: relative; z-index: 1; padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 5vw, 4rem); max-width: 52rem; }
+      .qcard .eyebrow { color: #fff; }
+      .qcard .eyebrow::before { background: #e9b48a; }
+      .qcard blockquote { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(1.7rem, 3.6vw, 2.9rem); line-height: 1.22; letter-spacing: -.01em; }
+      .qcard figcaption { margin-top: 1.5rem; color: rgba(255,255,255,.85); font-size: 1.05rem; }
     </style>
   </head>
   <body>

@@ -34,10 +34,16 @@ const f = ui[lang].form;
         )}
       </div></section>
       <section class="band">
-        <figure class="wrap bigquote">
-          <blockquote>{home.quote}</blockquote>
-          <p>{home.quoteNote}</p>
-        </figure>
+        <div class="wrap">
+          <figure class="qcard">
+            <img src="/images/citation-1600.webp" srcset="/images/citation-800.webp 800w, /images/citation-1600.webp 1600w" sizes="(min-width: 1120px) 1072px, 100vw" alt="" width="1600" height="896" loading="lazy" decoding="async" />
+            <div class="qcard-in">
+              {home.quoteEyebrow && <p class="eyebrow">{home.quoteEyebrow}</p>}
+              <blockquote>{home.quote}</blockquote>
+              <figcaption>{home.quoteNote}</figcaption>
+            </div>
+          </figure>
+        </div>
       </section>
       <section class="band sand">
         <div class="wrap">
