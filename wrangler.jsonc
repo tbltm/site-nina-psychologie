@@ -1,0 +1,10 @@
+// Configuration Cloudflare : site 100 % statique servi depuis dist/ (aucun code serveur).
+// _headers et _redirects (dans public/) sont pris en compte par Cloudflare.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "site-nina-psychologie",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

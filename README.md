@@ -31,7 +31,7 @@ npm run build    # génère le site dans dist/
 
 Les `TODO` dans le code et le contenu : nom, domaine, liens, textes, service de formulaire, interface d'édition pour Nina.
 
-## Mise en ligne (Cloudflare Pages)
+## Mise en ligne (Cloudflare)
 
-- Commande de build : `npm run build`, dossier de sortie : `dist`. La version de Node est fixée dans `.node-version`.
+- Hébergé comme site statique sur Cloudflare (Workers, fichiers statiques) : configuration dans `wrangler.jsonc`. Commande de build : `npm run build`, commande de déploiement : `npx wrangler deploy`, dossier de sortie : `dist`. La version de Node est fixée dans `.node-version`.
 - **Préversion** : `public/_headers` interdit l'indexation. Supprimer ce fichier le jour du lancement, et remplacer `SITE` dans `astro.config.mjs` par le vrai domaine.
