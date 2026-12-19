@@ -193,6 +193,19 @@ const isHome = page === '';
       .trust { font-size: .85rem; color: var(--muted); }
       .head-cta { padding: .6rem 1.1rem; font-size: .9rem; }
       @media (max-width: 760px) { .head-cta { display: none; } }
+      /* « How it works » : colonnes numérotées sur bande sauge foncée, filet au-dessus de chaque étape. */
+      .deep .eyebrow { color: #e9d9c3; }
+      h2.big { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 1rem; }
+      .cols { list-style: none; margin: 3.5rem 0 0; padding: 0; display: grid; gap: 2.5rem 1.75rem; }
+      @media (min-width: 640px) { .cols { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 960px) { .cols { grid-template-columns: repeat(var(--n), 1fr); } }
+      .cols li { border-top: 1px solid rgba(255,255,255,.28); padding-top: 1.75rem; }
+      .cols .num { display: block; font-family: var(--serif); font-size: 1.6rem; color: #cfdccf; margin-bottom: 1rem; }
+      .cols h3 { font-size: 1.2rem; margin-bottom: .5rem; }
+      .cols p { margin: 0; font-size: .95rem; }
+      .note { margin: 3rem 0 0; padding-left: 1.1rem; border-left: 2px solid #c08a5b; font-size: .95rem; color: #d6e0d7; }
+      .deep a { color: #fff; }
+      .deep .lead { color: #e3eae4; }
     </style>
   </head>
   <body>

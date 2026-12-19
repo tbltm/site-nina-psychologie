@@ -49,10 +49,19 @@ const f = ui[lang].form;
       </section>
       <section class="band deep">
         <div class="wrap">
-          <h2>{home.stepsTitle}</h2>
-          <ol class="steps">
-            {home.steps.map((s) => (<li><h3>{s.title}</h3><p>{s.text}</p></li>))}
+          <p class="eyebrow">{home.stepsEyebrow}</p>
+          <h2 class="big">{home.stepsTitle}</h2>
+          <p class="lead">{home.stepsIntro}</p>
+          <ol class="cols" style={`--n:${home.steps.length}`}>
+            {home.steps.map((s, i) => (
+              <li>
+                <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
           </ol>
+          {home.stepsOutro && <p class="note">{home.stepsOutro}</p>}
         </div>
       </section>
       <section class="band center">

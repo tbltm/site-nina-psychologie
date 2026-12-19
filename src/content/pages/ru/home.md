@@ -10,11 +10,16 @@ home:
   reassurance: ["TODO", "TODO", "TODO"]
   topicsTitle: "TODO"
   topics: ["TODO", "TODO", "TODO", "TODO", "TODO"]
+  stepsEyebrow: "TODO"
   stepsTitle: "TODO"
+  stepsIntro: "TODO"
+  stepLabel: "TODO"
   steps:
     - { title: "TODO", text: "TODO" }
     - { title: "TODO", text: "TODO" }
     - { title: "TODO", text: "TODO" }
+    - { title: "TODO", text: "TODO" }
+  stepsOutro: "TODO"
   aboutTitle: "TODO"
   aboutText: "TODO"
   aboutLink: "TODO"

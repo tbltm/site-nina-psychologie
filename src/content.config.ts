@@ -23,8 +23,12 @@ const pages = defineCollection({
         reassurance: z.array(z.string()).max(3),
         topicsTitle: z.string(),
         topics: z.array(z.string()).min(1),
+        stepsEyebrow: z.string(),
         stepsTitle: z.string(),
-        steps: z.array(z.object({ title: z.string(), text: z.string() })).length(3),
+        stepsIntro: z.string(),
+        stepLabel: z.string(), // ex. « Step » : affiché « Step 1 », « Step 2 »…
+        steps: z.array(z.object({ title: z.string(), text: z.string() })).min(3).max(4),
+        stepsOutro: z.string().optional(),
         aboutTitle: z.string(),
         aboutText: z.string(),
         aboutLink: z.string(),
