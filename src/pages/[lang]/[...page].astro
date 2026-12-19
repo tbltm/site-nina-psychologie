@@ -16,16 +16,25 @@ if (!entry) throw new Error(`Contenu manquant : src/content/pages/${lang}/${page
 const { Content } = await render(entry);
 const { title, description, heading, faq, home } = entry.data;
 const t = ui[lang];
-// Défilement des citations : chaque citation reste visible 6 s, fondu de 0,6 s. Animation CSS pure.
+// Défilement des citations : chaque citation reste 6 s, fondu enchaîné de 1,2 s (la suivante apparaît
+// pendant que la précédente s'efface), léger glissement vertical et flou. Animation CSS pure.
 const nQ = entry.data.home?.quotes.length ?? 1;
 const slot = 100 / nQ;
-const fade = Math.min(slot / 6, (0.6 / (nQ * 6)) * 100);
+const fade = (1.2 / (nQ * 6)) * 100;
+const pc = (x: number) => `${x.toFixed(2)}%`;
 const qKeyframes = nQ > 1 ? `
-  @keyframes qcycle { 0% { opacity: 0 } ${fade.toFixed(2)}% { opacity: 1 } ${(slot - fade).toFixed(2)}% { opacity: 1 } ${slot.toFixed(2)}% { opacity: 0 } 100% { opacity: 0 } }
-  @keyframes qdot { 0% { background: rgba(255,255,255,.3) } ${fade.toFixed(2)}% { background: #ef8b5c } ${(slot - fade).toFixed(2)}% { background: #ef8b5c } ${slot.toFixed(2)}% { background: rgba(255,255,255,.3) } 100% { background: rgba(255,255,255,.3) } }
-  .qitem, .qdots span { animation-duration: ${nQ * 6}s; animation-iteration-count: infinite; animation-timing-function: ease; animation-fill-mode: both; }
+  @keyframes qcycle {
+    0% { opacity: 0; transform: translateY(14px); filter: blur(6px) }
+    ${pc(fade)} { opacity: 1; transform: none; filter: blur(0) }
+    ${pc(slot)} { opacity: 1; transform: none; filter: blur(0) }
+    ${pc(slot + fade)} { opacity: 0; transform: translateY(-14px); filter: blur(6px) }
+    100% { opacity: 0; transform: translateY(-14px); filter: blur(6px) } }
+  @keyframes qcycle-soft { 0% { opacity: 0 } ${pc(fade)} { opacity: 1 } ${pc(slot)} { opacity: 1 } ${pc(slot + fade)} { opacity: 0 } 100% { opacity: 0 } }
+  @keyframes qdot { 0% { background: rgba(255,255,255,.3) } ${pc(fade)} { background: #ef8b5c } ${pc(slot)} { background: #ef8b5c } ${pc(slot + fade)} { background: rgba(255,255,255,.3) } 100% { background: rgba(255,255,255,.3) } }
+  .qitem, .qdots span { animation-duration: ${nQ * 6}s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.4, 0, .2, 1); animation-fill-mode: both; }
   .qitem { animation-name: qcycle; }
-  .qdots span { animation-name: qdot; }` : '';
+  .qdots span { animation-name: qdot; }
+  @media (prefers-reduced-motion: reduce) { .qitem { animation-name: qcycle-soft; } }` : '';
 const f = ui[lang].form;
 ---
 <Base lang={lang} page={page} title={title} description={description} faq={faq}>

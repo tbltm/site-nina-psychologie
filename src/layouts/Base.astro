@@ -281,15 +281,12 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .note { border-left-color: var(--punch); }
       /* Citations qui défilent : empilées au même endroit (hauteur = la plus longue), fondu en CSS. */
       .qrot { display: grid; }
-      .qrot .qitem { grid-area: 1 / 1; opacity: 0; align-self: center; }
+      .qrot .qitem { grid-area: 1 / 1; opacity: 0; align-self: center; will-change: opacity, transform; }
       .qrot .qitem:only-child { opacity: 1; }
       .qfull:hover .qitem, .qfull:hover .qdots span { animation-play-state: paused; }
       .qdots { display: flex; justify-content: center; gap: .5rem; margin-top: 2rem; }
       .qdots span { width: .5rem; height: .5rem; border-radius: 50%; background: rgba(255,255,255,.3); }
-      /* Animations réduites (réglage fréquent sous Windows) : les citations changent toujours, mais sans fondu. */
-      @media (prefers-reduced-motion: reduce) {
-        .qitem, .qdots span { animation-timing-function: steps(1, end) !important; }
-      }
+      /* Animations réduites (réglage fréquent sous Windows) : simple fondu enchaîné, sans glissement ni flou (voir qcycle-soft). */
       .note-light { color: var(--muted); max-width: 52rem; margin-inline: auto; }
     </style>
   </head>
