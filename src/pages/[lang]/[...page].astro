@@ -123,19 +123,18 @@ const f = ui[lang].form;
     </>
   ) : (
     <div class="wrap prose">
-      {portrait && (
-        <header class="page-head">
-          <h1>{heading}</h1>
-          {portrait.src ? (
-            <img class="portrait" src={portrait.src} srcset={portrait.src.replace(/\.webp$/, '-480.webp') + ' 480w, ' + portrait.src + ' 960w'} sizes="(min-width: 800px) 22rem, 80vw" alt={portrait.alt} width="480" height="600" fetchpriority="high" decoding="async" />
-          ) : (
-            <div class="portrait placeholder" role="img" aria-label={portrait.alt}></div>
-          )}
-        </header>
-      )}
-      <div class="narrow">
-        {!portrait && <h1>{heading}</h1>}
-        <Content />
+      <div class:list={['narrow', { 'with-portrait': portrait }]}>
+        <h1>{heading}</h1>
+        {portrait && (
+          <figure class="portrait-wrap">
+            {portrait.src ? (
+              <img class="portrait" src={portrait.src} srcset={portrait.src.replace(/\.webp$/, '-480.webp') + ' 480w, ' + portrait.src + ' 960w'} sizes="(min-width: 900px) 28rem, 90vw" alt={portrait.alt} width="480" height="600" fetchpriority="high" decoding="async" />
+            ) : (
+              <div class="portrait placeholder" role="img" aria-label={portrait.alt}></div>
+            )}
+          </figure>
+        )}
+        <div class="body"><Content /></div>
         {faq?.length && (
           <section class="faq">
             {faqTitle && <h2>{faqTitle}</h2>}

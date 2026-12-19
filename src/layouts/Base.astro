@@ -257,10 +257,16 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .tcards a:hover { text-decoration: underline; }
       .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
       /* Bloc de présentation : texte à gauche, portrait à droite. */
-      .page-head { display: grid; gap: 2rem; align-items: center; margin: 0 0 3.5rem; }
-      .page-head h1 { margin: 0; }
-      .page-head .portrait { max-width: 22rem; width: 80%; }
-      @media (min-width: 800px) { .page-head { grid-template-columns: 1.5fr 1fr; gap: 4rem; } .page-head .portrait { justify-self: end; width: 100%; } }
+      /* Page avec portrait : texte à gauche, grand portrait à droite qui suit le défilement */
+      .with-portrait { display: grid; grid-template-areas: "title" "photo" "body"; gap: 0 4rem; max-width: none; }
+      .with-portrait h1 { grid-area: title; }
+      .with-portrait .portrait-wrap { grid-area: photo; margin: 0 0 2.5rem; }
+      .with-portrait .body { grid-area: body; }
+      .with-portrait .portrait { max-width: 28rem; }
+      @media (min-width: 900px) {
+        .with-portrait { grid-template-columns: minmax(0, 40rem) minmax(0, 28rem); grid-template-areas: "title photo" "body photo"; grid-template-rows: auto 1fr; justify-content: space-between; }
+        .with-portrait .portrait-wrap { margin: 0; align-self: start; position: sticky; top: 7rem; }
+      }
       .split { display: grid; gap: 3rem; align-items: center; }
       @media (min-width: 900px) { .split { grid-template-columns: 1.1fr 1fr; gap: 5rem; } }
       .split p { max-width: 36rem; }
