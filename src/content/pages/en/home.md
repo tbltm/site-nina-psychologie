@@ -12,7 +12,7 @@ home:
     - "“I’ve done everything I was supposed to, so why do I feel empty?”"
     - "“I know what I should do, but I just can’t make myself move.”"
     - "“I don’t know what I really want anymore.”"
-  quoteNote: "You are not the only one. Many people who live far from home feel this way, and it can change."
+  quoteNote: "You are not the only one. Many people feel this way, and it can change."
   reassurance:
     - "50-minute video sessions"
     - "In Ukrainian or Russian"
