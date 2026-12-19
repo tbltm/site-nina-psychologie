@@ -1,0 +1,15 @@
+---
+// Icônes au trait, dessinées pour le site (aucune bibliothèque, aucun JavaScript).
+const icons = {
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+  suitcase: '<rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M9 11v4M15 11v4"/>',
+  hourglass: '<path d="M6 3h12M6 21h12M7 3v3l5 6 5-6V3M7 21v-3l5-6 5 6v3"/>',
+  knot: '<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v4h-4"/>',
+  sprout: '<path d="M12 21v-9M12 12c0-4 3-7 8-7 0 5-3 8-8 7zM12 14c0-3-2-6-7-6 0 4 2 7 7 6z"/>',
+  leaf: '<path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19l7-7"/>',
+} as const;
+interface Props { name: keyof typeof icons | string }
+const { name } = Astro.props;
+const body = (icons as Record<string, string>)[name] ?? icons.leaf;
+---
+<svg class="icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={body} />

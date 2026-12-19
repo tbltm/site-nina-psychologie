@@ -1,6 +1,7 @@
 ---
 import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import { locales, pages, ui, contact, pageUrl, type Locale, type PageKey } from '../../i18n/config';
 
 export function getStaticPaths() {
@@ -41,9 +42,19 @@ const f = ui[lang].form;
       </section>
       <section class="band sand">
         <div class="wrap">
-          <h2>{home.topicsTitle}</h2>
-          <ul class="topics">
-            {home.topics.map((topic) => (<li><a href={pageUrl(lang, 'services')}>{topic}</a></li>))}
+          <div class="center">
+            <h2>{home.topicsTitle}</h2>
+            {home.topicsIntro && <p class="lead" style="margin:-0.75rem auto 0">{home.topicsIntro}</p>}
+          </div>
+          <ul class="tcards">
+            {home.topics.map((topic) => (
+              <li>
+                <Icon name={topic.icon} />
+                <h3>{topic.title}</h3>
+                <p>{topic.text}</p>
+                <a href={pageUrl(lang, 'services')}>{home.topicsLink}<span class="sr"> : {topic.title}</span> →</a>
+              </li>
+            ))}
           </ul>
         </div>
       </section>

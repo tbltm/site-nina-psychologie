@@ -9,7 +9,14 @@ home:
   quoteNote: "TODO"
   reassurance: ["TODO", "TODO", "TODO"]
   topicsTitle: "TODO"
-  topics: ["TODO", "TODO", "TODO", "TODO", "TODO"]
+  topicsIntro: "TODO"
+  topicsLink: "TODO"
+  topics:
+    - { title: "TODO", text: "TODO", icon: "compass" }
+    - { title: "TODO", text: "TODO", icon: "suitcase" }
+    - { title: "TODO", text: "TODO", icon: "hourglass" }
+    - { title: "TODO", text: "TODO", icon: "knot" }
+    - { title: "TODO", text: "TODO", icon: "sprout" }
   stepsEyebrow: "TODO"
   stepsTitle: "TODO"
   stepsIntro: "TODO"

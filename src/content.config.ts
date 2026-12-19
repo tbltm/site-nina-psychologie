@@ -22,7 +22,10 @@ const pages = defineCollection({
         quoteNote: z.string(),
         reassurance: z.array(z.string()).max(3),
         topicsTitle: z.string(),
-        topics: z.array(z.string()).min(1),
+        topicsIntro: z.string().optional(),
+        topicsLink: z.string(), // ex. « Learn more »
+        // icon : compass, suitcase, hourglass, knot, sprout ou leaf
+        topics: z.array(z.object({ title: z.string(), text: z.string(), icon: z.string() })).min(1),
         stepsEyebrow: z.string(),
         stepsTitle: z.string(),
         stepsIntro: z.string(),
