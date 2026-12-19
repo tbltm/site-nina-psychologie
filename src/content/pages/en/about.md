@@ -2,6 +2,8 @@
 title: "About Nina | Psychological support in Ukrainian and Russian"
 description: "Psychology studies in Ukraine, CBT training and life in emigration: who I am and how I support people through difficult stages of life, online."
 heading: "I come to this work from two sides"
+portrait:
+  alt: "Portrait of Nina"
 ---
 
 The first is knowledge. I studied psychology at university in Ukraine, and I have come back to it on purpose: CBT training, a psychiatry course for psychologists, and real practice with clients.

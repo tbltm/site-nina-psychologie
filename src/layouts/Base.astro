@@ -257,6 +257,10 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .tcards a:hover { text-decoration: underline; }
       .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
       /* Bloc de présentation : texte à gauche, portrait à droite. */
+      .page-head { display: grid; gap: 2rem; align-items: center; margin: 0 0 3.5rem; }
+      .page-head h1 { margin: 0; }
+      .page-head .portrait { max-width: 22rem; width: 80%; }
+      @media (min-width: 800px) { .page-head { grid-template-columns: 46rem 1fr; gap: 3rem; } .page-head .portrait { justify-self: end; width: 100%; } }
       .split { display: grid; gap: 3rem; align-items: center; }
       @media (min-width: 900px) { .split { grid-template-columns: 1.1fr 1fr; gap: 5rem; } }
       .split p { max-width: 36rem; }

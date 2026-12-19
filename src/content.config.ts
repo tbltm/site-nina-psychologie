@@ -12,6 +12,8 @@ const pages = defineCollection({
     title: z.string().max(60),
     description: z.string().max(160),
     heading: z.string(),
+    // Portrait en tête de page (src vide = emplacement provisoire)
+    portrait: z.object({ src: z.string().optional(), alt: z.string() }).optional(),
     faqTitle: z.string().optional(),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
     // Blocs propres à la page d'accueil (direction artistique « Sable et sauge »).
