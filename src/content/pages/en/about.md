@@ -25,7 +25,3 @@ I work online, in Ukrainian or Russian, with people abroad and at home.
 - **Propaedeutics of Psychiatry for Psychologists**, 26 webinars, ECTS certificate, 2026
 - **Specialist degree in Social Pedagogy and Practical Psychology**, Nizhyn State University, Ukraine, 2008
 - **Bachelor's degree in Social Pedagogy and Practical Psychology**, Nizhyn State University, Ukraine, 2007
-
-## What I don't work with
-
-To make sure you get the right help, I don't take on emergencies and acute crises, children and teenagers, couples therapy and relationship dependency, severe psychiatric conditions, deep trauma therapy, or addictions. In these cases I will point you to the right specialist, including a psychiatrist I work with.
