@@ -2,6 +2,8 @@
 // Polices auto-hébergées (aucun appel à Google Fonts), sous-ensembles latin et cyrillique seulement.
 import '@fontsource/lora/latin-500.css';
 import '@fontsource/lora/cyrillic-500.css';
+import '@fontsource/lora/latin-500-italic.css';
+import '@fontsource/lora/cyrillic-500-italic.css';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/cyrillic-400.css';
 import '@fontsource/inter/latin-500.css';
@@ -303,6 +305,19 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .prose .faq { margin-top: 3.5rem; }
       .urgent { background: var(--sand); border-left: 3px solid var(--punch); border-radius: 0 16px 16px 0; padding: 1.25rem 1.5rem; margin-bottom: 2.5rem; }
       .urgent p { margin: .3rem 0; }
+      /* Bandeau d'appel des pages intérieures : dégradé sauge, trame de points, titre avec mots en italique. */
+      .ctaband { position: relative; overflow: hidden; text-align: center; color: #fff; padding-block: clamp(4.5rem, 9vw, 7rem); background: linear-gradient(180deg, #4a6350 0%, #3f5444 45%, #2f3f33 100%); }
+      .ctaband::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.32) 1.5px, transparent 2px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(ellipse at center, transparent 22%, #000 75%); mask-image: radial-gradient(ellipse at center, transparent 22%, #000 75%); pointer-events: none; }
+      .ctaband .wrap { position: relative; }
+      .ctaband h2 { color: #fff; font-size: clamp(2.1rem, 5vw, 3.4rem); margin: 0 0 1rem; }
+      .ctaband h2 em { font-style: italic; color: #f5b392; }
+      .ctaband-sub { margin: 0 auto; max-width: 36rem; color: rgba(255,255,255,.82); }
+      .ctaband .btns { justify-content: center; margin-top: 2rem; }
+      .ctaband .btn { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.45); color: #fff; backdrop-filter: blur(4px); border-radius: 14px; }
+      .ctaband .btn:hover { background: rgba(255,255,255,.24); border-color: #fff; }
+      .ctaband .btn.alt { background: transparent; border-color: transparent; text-decoration: underline; text-underline-offset: .3em; text-decoration-color: rgba(255,255,255,.4); }
+      .ctaband .btn.alt:hover { text-decoration-color: #fff; }
+      .ctaband-note { margin: 1.25rem 0 0; font-size: .85rem; color: rgba(255,255,255,.7); }
     </style>
   </head>
   <body>
@@ -342,12 +357,15 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
     <main id="main">
       <slot />
       {!isHome && page !== 'contact' && (
-        <section class="band deep center">
+        <section class="ctaband">
           <div class="wrap">
-            <div class="btns" style="justify-content:center;margin:0">
-              <a class="btn" href={contact.bookingUrl} rel="noopener">{t.cta}</a>
+            <h2 set:html={t.ctaBand.title} />
+            <p class="ctaband-sub">{t.ctaBand.sub}</p>
+            <div class="btns">
+              <a class="btn" href={contact.bookingUrl} rel="noopener">{t.cta} <span aria-hidden="true">→</span></a>
               <a class="btn alt" href={contact.telegram} rel="noopener">{t.telegram}</a>
             </div>
+            <p class="ctaband-note">{t.ctaBand.note}</p>
           </div>
         </section>
       )}
