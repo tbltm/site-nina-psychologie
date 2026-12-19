@@ -56,8 +56,8 @@ export const ui = {
 /** Coordonnées : à compléter. */
 export const contact = {
   telegram: 'https://t.me/TODO',
-  instagram: 'https://www.instagram.com/TODO',
-  threads: 'https://www.threads.com/@TODO',
+  instagram: 'https://www.instagram.com/nina_stepaniuk_',
+  threads: 'https://www.threads.com/@nina_stepaniuk_',
   bookingUrl: 'https://cal.com/TODO',
   email: 'TODO@example.com',
 };
