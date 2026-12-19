@@ -305,9 +305,8 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .prose .faq { margin-top: 3.5rem; }
       .urgent { background: var(--sand); border-left: 3px solid var(--punch); border-radius: 0 16px 16px 0; padding: 1.25rem 1.5rem; margin-bottom: 2.5rem; }
       .urgent p { margin: .3rem 0; }
-      /* Bandeau d'appel des pages intérieures : dégradé sauge, trame de points, titre avec mots en italique. */
+      /* Bandeau d'appel des pages intérieures : dégradé sauge, titre avec mots en italique. */
       .ctaband { position: relative; overflow: hidden; text-align: center; color: #fff; padding-block: clamp(4.5rem, 9vw, 7rem); background: linear-gradient(180deg, #4a6350 0%, #3f5444 45%, #2f3f33 100%); }
-      .ctaband::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.32) 1.5px, transparent 2px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(ellipse at center, transparent 22%, #000 75%); mask-image: radial-gradient(ellipse at center, transparent 22%, #000 75%); pointer-events: none; }
       .ctaband .wrap { position: relative; }
       .ctaband h2 { color: #fff; font-size: clamp(2.1rem, 5vw, 3.4rem); margin: 0 0 1rem; }
       .ctaband h2 em { font-style: italic; color: #f5b392; }
