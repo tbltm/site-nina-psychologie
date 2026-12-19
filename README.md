@@ -30,3 +30,8 @@ npm run build    # génère le site dans dist/
 ## Reste à faire
 
 Les `TODO` dans le code et le contenu : nom, domaine, liens, textes, service de formulaire, interface d'édition pour Nina.
+
+## Mise en ligne (Cloudflare Pages)
+
+- Commande de build : `npm run build`, dossier de sortie : `dist`. La version de Node est fixée dans `.node-version`.
+- **Préversion** : `public/_headers` interdit l'indexation. Supprimer ce fichier le jour du lancement, et remplacer `SITE` dans `astro.config.mjs` par le vrai domaine.
