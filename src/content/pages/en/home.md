@@ -6,7 +6,13 @@ home:
   eyebrow: "Online · Ukrainian and Russian"
   intro: "Psychological support for people going through a difficult stage of life, at home or abroad."
   quoteEyebrow: "You are not alone"
-  quote: "“I’ve been here for years, but I still feel like I don’t belong anywhere.”"
+  quotes:
+    - "“I’ve been here for years, but I still feel like I don’t belong anywhere.”"
+    - "“I miss home so much that some days I can’t enjoy anything here.”"
+    - "“Every letter from the immigration office makes my heart race.”"
+    - "“I can’t plan anything. I don’t even know where I’ll live next year.”"
+    - "“Was leaving the right choice? I ask myself every single night.”"
+    - "“Everyone thinks I’m doing fine. I just don’t know who to talk to.”"
   quoteNote: "You are not the only one. Many people who live far from home feel this way, and it can change."
   reassurance:
     - "50-minute video sessions"

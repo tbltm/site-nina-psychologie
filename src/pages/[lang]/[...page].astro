@@ -16,6 +16,16 @@ if (!entry) throw new Error(`Contenu manquant : src/content/pages/${lang}/${page
 const { Content } = await render(entry);
 const { title, description, heading, faq, home } = entry.data;
 const t = ui[lang];
+// Défilement des citations : chaque citation reste visible 6 s, fondu de 0,6 s. Animation CSS pure.
+const nQ = entry.data.home?.quotes.length ?? 1;
+const slot = 100 / nQ;
+const fade = Math.min(slot / 6, (0.6 / (nQ * 6)) * 100);
+const qKeyframes = nQ > 1 ? `
+  @keyframes qcycle { 0% { opacity: 0 } ${fade.toFixed(2)}% { opacity: 1 } ${(slot - fade).toFixed(2)}% { opacity: 1 } ${slot.toFixed(2)}% { opacity: 0 } 100% { opacity: 0 } }
+  @keyframes qdot { 0% { background: rgba(255,255,255,.3) } ${fade.toFixed(2)}% { background: #ef8b5c } ${(slot - fade).toFixed(2)}% { background: #ef8b5c } ${slot.toFixed(2)}% { background: rgba(255,255,255,.3) } 100% { background: rgba(255,255,255,.3) } }
+  .qitem, .qdots span { animation-duration: ${nQ * 6}s; animation-iteration-count: infinite; animation-timing-function: ease; animation-fill-mode: both; }
+  .qitem { animation-name: qcycle; }
+  .qdots span { animation-name: qdot; }` : '';
 const f = ui[lang].form;
 ---
 <Base lang={lang} page={page} title={title} description={description} faq={faq}>
@@ -36,7 +46,17 @@ const f = ui[lang].form;
       <section class="qfull">
         <figure class="qfull-in">
           {home.quoteEyebrow && <p class="eyebrow">{home.quoteEyebrow}</p>}
-          <blockquote>{home.quote}</blockquote>
+          <div class="qrot" style={`--n:${home.quotes.length}`}>
+            {home.quotes.map((q, i) => (
+              <blockquote class="qitem" style={`animation-delay:${i * 6}s`} aria-hidden={i > 0 ? 'true' : undefined}>{q}</blockquote>
+            ))}
+          </div>
+          {home.quotes.length > 1 && (
+            <div class="qdots" aria-hidden="true">
+              {home.quotes.map((_, i) => <span style={`animation-delay:${i * 6}s`}></span>)}
+            </div>
+          )}
+          <style set:html={qKeyframes}></style>
           <figcaption>{home.quoteNote}</figcaption>
         </figure>
       </section>

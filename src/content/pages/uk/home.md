@@ -6,7 +6,7 @@ home:
   eyebrow: "TODO"
   intro: "TODO"
   quoteEyebrow: "TODO"
-  quote: "TODO"
+  quotes: ["TODO", "TODO", "TODO", "TODO", "TODO", "TODO"]
   quoteNote: "TODO"
   reassurance: ["TODO", "TODO", "TODO"]
   topicsTitle: "TODO"

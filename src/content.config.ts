@@ -19,7 +19,7 @@ const pages = defineCollection({
         eyebrow: z.string(),
         intro: z.string(),
         quoteEyebrow: z.string().optional(),
-        quote: z.string(),
+        quotes: z.array(z.string()).min(1), // défilent l'une après l'autre (6 s chacune)
         quoteNote: z.string(),
         reassurance: z.array(z.string()).max(3),
         topicsTitle: z.string(),
