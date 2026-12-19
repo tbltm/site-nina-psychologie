@@ -7,12 +7,11 @@ home:
   intro: "Psychological support for people going through a difficult stage of life, at home or abroad."
   quoteEyebrow: "You are not alone"
   quotes:
+    - "“Everything has fallen apart and I don’t know where to start.”"
     - "“I’ve been here for years, but I still feel like I don’t belong anywhere.”"
-    - "“I miss home so much that some days I can’t enjoy anything here.”"
-    - "“Every letter from the immigration office makes my heart race.”"
-    - "“I can’t plan anything. I don’t even know where I’ll live next year.”"
-    - "“Was leaving the right choice? I ask myself every single night.”"
-    - "“Everyone thinks I’m doing fine. I just don’t know who to talk to.”"
+    - "“I’ve done everything I was supposed to, so why do I feel empty?”"
+    - "“I know what I should do, but I just can’t make myself move.”"
+    - "“I don’t know what I really want anymore.”"
   quoteNote: "You are not the only one. Many people who live far from home feel this way, and it can change."
   reassurance:
     - "50-minute video sessions"
