@@ -1,4 +1,4 @@
 # PRÉVERSION : le site ne doit pas être indexé tant que Nina n'a pas validé les contenus.
 # À SUPPRIMER au lancement (voir README).
 /*
-  X-Robots-Tag: noindex, nofollow
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet

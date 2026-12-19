@@ -1,3 +1,8 @@
+// PRÉVERSION : tant que c'est true, le site est fermé aux moteurs de recherche et aux assistants IA
+// (balise meta noindex + robots.txt « Disallow: / »). Passer à false le jour du lancement,
+// et supprimer public/_headers.
+export const preview = true;
+
 export const locales = ['uk', 'ru', 'en'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'uk';

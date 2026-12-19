@@ -6,7 +6,7 @@ import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/cyrillic-400.css';
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/cyrillic-500.css';
-import { locales, hreflang, ogLocale, ui, pages, pageUrl, contact, defaultLocale, type Locale, type PageKey } from '../i18n/config';
+import { preview, locales, hreflang, ogLocale, ui, pages, pageUrl, contact, defaultLocale, type Locale, type PageKey } from '../i18n/config';
 
 interface Props {
   lang: Locale;
@@ -78,6 +78,7 @@ const isHome = page === '';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {preview && <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />}
     <link rel="canonical" href={canonical} />
     {locales.map((l) => <link rel="alternate" hreflang={hreflang[l]} href={abs(pageUrl(l, page))} />)}
     <link rel="alternate" hreflang="x-default" href={abs(pageUrl(defaultLocale, page))} />

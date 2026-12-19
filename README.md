@@ -34,4 +34,4 @@ Les `TODO` dans le code et le contenu : nom, domaine, liens, textes, service de 
 ## Mise en ligne (Cloudflare)
 
 - Hébergé comme site statique sur Cloudflare (Workers, fichiers statiques) : configuration dans `wrangler.jsonc`. Commande de build : `npm run build`, commande de déploiement : `npx wrangler deploy`, dossier de sortie : `dist`. La version de Node est fixée dans `.node-version`.
-- **Préversion** : `public/_headers` interdit l'indexation. Supprimer ce fichier le jour du lancement, et remplacer `SITE` dans `astro.config.mjs` par le vrai domaine.
+- **Préversion** : le site est fermé aux moteurs et aux assistants IA (en-tête `X-Robots-Tag` dans `public/_headers`, balise meta noindex et `robots.txt` « Disallow: / »). Le jour du lancement : passer `preview` à `false` dans `src/i18n/config.ts`, supprimer `public/_headers` et remplacer `SITE` dans `astro.config.mjs` par le vrai domaine.
