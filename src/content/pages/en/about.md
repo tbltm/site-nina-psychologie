@@ -3,6 +3,7 @@ title: "About Nina | Psychological support in Ukrainian and Russian"
 description: "Psychology studies in Ukraine, CBT training and life in emigration: who I am and how I support people through difficult stages of life, online."
 heading: "I come to this work from two sides"
 portrait:
+  src: "/images/nina-portrait.webp"
   alt: "Portrait of Nina"
 ---
 

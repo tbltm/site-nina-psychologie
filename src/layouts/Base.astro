@@ -260,13 +260,13 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .page-head { display: grid; gap: 2rem; align-items: center; margin: 0 0 3.5rem; }
       .page-head h1 { margin: 0; }
       .page-head .portrait { max-width: 22rem; width: 80%; }
-      @media (min-width: 800px) { .page-head { grid-template-columns: 46rem 1fr; gap: 3rem; } .page-head .portrait { justify-self: end; width: 100%; } }
+      @media (min-width: 800px) { .page-head { grid-template-columns: 1.5fr 1fr; gap: 4rem; } .page-head .portrait { justify-self: end; width: 100%; } }
       .split { display: grid; gap: 3rem; align-items: center; }
       @media (min-width: 900px) { .split { grid-template-columns: 1.1fr 1fr; gap: 5rem; } }
       .split p { max-width: 36rem; }
       .split .more { margin-top: 1.75rem; }
       .split .more a { font-weight: 500; }
-      .portrait { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-quote); }
+      .portrait { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-quote); }
       .placeholder { background: linear-gradient(160deg, #e9e2d6, #dcd3c5); }
       /* Citation : bande pleine largeur en vert sauge, texte centré (image retirée en attendant la nouvelle DA). */
       .qfull { position: relative; overflow: hidden; display: grid; place-items: center; padding: var(--space) 1.5rem; background: var(--accent); color: #fff; text-align: center; }

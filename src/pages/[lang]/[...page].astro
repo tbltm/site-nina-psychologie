@@ -127,7 +127,7 @@ const f = ui[lang].form;
         <header class="page-head">
           <h1>{heading}</h1>
           {portrait.src ? (
-            <img class="portrait" src={portrait.src} alt={portrait.alt} width="480" height="600" fetchpriority="high" decoding="async" />
+            <img class="portrait" src={portrait.src} srcset={portrait.src.replace(/\.webp$/, '-480.webp') + ' 480w, ' + portrait.src + ' 960w'} sizes="(min-width: 800px) 22rem, 80vw" alt={portrait.alt} width="480" height="600" fetchpriority="high" decoding="async" />
           ) : (
             <div class="portrait placeholder" role="img" aria-label={portrait.alt}></div>
           )}
