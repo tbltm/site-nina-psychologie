@@ -12,6 +12,7 @@ const pages = defineCollection({
     title: z.string().max(60),
     description: z.string().max(160),
     heading: z.string(),
+    faqTitle: z.string().optional(),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
     // Blocs propres à la page d'accueil (direction artistique « Sable et sauge »).
     home: z
@@ -27,7 +28,7 @@ const pages = defineCollection({
         topicsLink: z.string(), // ex. « Learn more »
         topicsLimits: z.string().optional(), // ce que Nina ne prend pas en charge, affiché sous les cartes
         // icon : compass, suitcase, hourglass, knot, sprout ou leaf
-        topics: z.array(z.object({ title: z.string(), text: z.string(), icon: z.string() })).min(1),
+        topics: z.array(z.object({ id: z.string(), title: z.string(), text: z.string(), icon: z.string() })).min(1), // id = ancre de la section sur la page Accompagnement
         stepsEyebrow: z.string(),
         stepsTitle: z.string(),
         stepsIntro: z.string(),

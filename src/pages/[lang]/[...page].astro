@@ -14,7 +14,7 @@ const { lang, page } = Astro.props as { lang: Locale; page: PageKey };
 const entry = await getEntry('pages', `${lang}/${page || 'home'}`);
 if (!entry) throw new Error(`Contenu manquant : src/content/pages/${lang}/${page || 'home'}.md`);
 const { Content } = await render(entry);
-const { title, description, heading, faq, home } = entry.data;
+const { title, description, heading, faq, faqTitle, home } = entry.data;
 const t = ui[lang];
 // Défilement des citations : chaque citation reste 6 s, fondu enchaîné de 1,2 s (la suivante apparaît
 // pendant que la précédente s'efface), léger glissement vertical et flou. Animation CSS pure.
@@ -81,7 +81,7 @@ const f = ui[lang].form;
                 <Icon name={topic.icon} />
                 <h3>{topic.title}</h3>
                 <p>{topic.text}</p>
-                <a href={pageUrl(lang, 'services')}>{home.topicsLink}<span class="sr"> : {topic.title}</span> →</a>
+                <a href={`${pageUrl(lang, 'services')}#${topic.id}`}>{home.topicsLink}<span class="sr"> : {topic.title}</span> →</a>
               </li>
             ))}
           </ul>
@@ -127,18 +127,16 @@ const f = ui[lang].form;
         <h1>{heading}</h1>
         <Content />
         {faq?.length && (
-          <section>
+          <section class="faq">
+            {faqTitle && <h2>{faqTitle}</h2>}
             {faq.map((item) => (<details><summary>{item.q}</summary><p>{item.a}</p></details>))}
           </section>
         )}
         {page === 'contact' && (
-          <form method="post" action="TODO-form-endpoint">
-            <label>{f.name}<input name="name" autocomplete="name" required /></label>
-            <label>{f.email}<input name="email" type="email" autocomplete="email" required /></label>
-            <label>{f.message}<textarea name="message" rows="5" required></textarea></label>
-            <small class="trust">{f.privacy}</small>
-            <button class="btn" type="submit">{f.send}</button>
-          </form>
+          <div class="btns">
+            <a class="btn" href={contact.bookingUrl} rel="noopener">{t.cta}</a>
+            <a class="btn alt" href={contact.telegram} rel="noopener">{t.telegram}</a>
+          </div>
         )}
       </div>
     </div>

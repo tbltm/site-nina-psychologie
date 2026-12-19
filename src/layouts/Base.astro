@@ -218,6 +218,8 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .deep h2, .deep h3 { color: #fff; }
       .deep .steps li { background: transparent; border-radius: 0; padding: 1.5rem 0 0; border-top: 1px solid rgba(255,255,255,.25); }
       .deep .steps li::before { color: #e9d9c3; font-family: var(--serif); font-size: 1.1rem; }
+      .deep .btn { background: #fff; border-color: #fff; color: var(--ink); }
+      .deep .btn:hover { background: var(--sand); border-color: var(--sand); }
       .deep .btn.alt { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
       details { border-bottom: 1px solid var(--line); padding: 1.1rem 0; }
       summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; font-family: var(--serif); font-size: 1.15rem; color: var(--ink); }
@@ -287,6 +289,20 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .qdots span { width: .5rem; height: .5rem; border-radius: 50%; background: rgba(255,255,255,.3); }
       /* Animations réduites (réglage fréquent sous Windows) : simple fondu enchaîné, sans glissement ni flou (voir qcycle-soft). */
       .note-light { color: var(--muted); max-width: 52rem; margin-inline: auto; }
+      /* Pages de contenu : listes, citations, tableau, encadré d'urgence. */
+      .prose h1 { margin-bottom: 2rem; }
+      .prose h2 { scroll-margin-top: 1.5rem; }
+      .prose ul { padding-left: 1.2rem; } .prose li { margin-bottom: .6rem; }
+      .prose li::marker { color: var(--punch); }
+      .prose blockquote { margin: 0 0 1.25rem; padding-left: 1.1rem; border-left: 2px solid var(--punch); font-family: var(--serif); font-size: 1.3rem; line-height: 1.45; color: var(--ink); }
+      .prose blockquote p { margin: 0; }
+      .prose table { width: 100%; border-collapse: collapse; margin: 1rem 0 2rem; font-size: .97rem; }
+      .prose thead { display: none; }
+      .prose td { padding: .8rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .prose td:first-child { width: 40%; color: var(--ink); font-weight: 500; padding-right: 1rem; }
+      .prose .faq { margin-top: 3.5rem; }
+      .urgent { background: var(--sand); border-left: 3px solid var(--punch); border-radius: 0 16px 16px 0; padding: 1.25rem 1.5rem; margin-bottom: 2.5rem; }
+      .urgent p { margin: .3rem 0; }
     </style>
   </head>
   <body>
@@ -303,7 +319,7 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
                 {topics.length > 0 && (
                   <ul class="sub">
                     {topics.map((topic) => (
-                      <li><a href={pageUrl(lang, 'services')}><Icon name={topic.icon} /><span>{topic.title}</span></a></li>
+                      <li><a href={`${pageUrl(lang, 'services')}#${topic.id}`}><Icon name={topic.icon} /><span>{topic.title}</span></a></li>
                     ))}
                   </ul>
                 )}
@@ -325,7 +341,7 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
     </header>
     <main id="main">
       <slot />
-      {!isHome && (
+      {!isHome && page !== 'contact' && (
         <section class="band deep center">
           <div class="wrap">
             <div class="btns" style="justify-content:center;margin:0">

@@ -14,11 +14,11 @@ home:
   topicsLink: "TODO"
   topicsLimits: "TODO"
   topics:
-    - { title: "TODO", text: "TODO", icon: "compass" }
-    - { title: "TODO", text: "TODO", icon: "suitcase" }
-    - { title: "TODO", text: "TODO", icon: "hourglass" }
-    - { title: "TODO", text: "TODO", icon: "knot" }
-    - { title: "TODO", text: "TODO", icon: "sprout" }
+    - { id: "crises", title: "TODO", text: "TODO", icon: "compass" }
+    - { id: "emigration", title: "TODO", text: "TODO", icon: "suitcase" }
+    - { id: "midlife", title: "TODO", text: "TODO", icon: "hourglass" }
+    - { id: "stuck", title: "TODO", text: "TODO", icon: "knot" }
+    - { id: "confidence", title: "TODO", text: "TODO", icon: "sprout" }
   stepsEyebrow: "TODO"
   stepsTitle: "TODO"
   stepsIntro: "TODO"
