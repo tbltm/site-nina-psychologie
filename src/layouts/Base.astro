@@ -103,6 +103,7 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
         --ink: #1f2a23; --text: #454d47; --muted: #545c55;
         --bg: #fff; --sand: #f6f1e9; --line: #dcd3c5;
         --accent: #3f5444; --accent-dark: #2f3f33;
+        --punch: #ef8b5c; --punch-dark: #e5743f; /* corail : couleur d'action (boutons, pastilles) */
         --footer: #2f3a33; --footer-text: #e8ede6;
         --serif: 'Lora', Georgia, 'Times New Roman', serif;
         --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -266,6 +267,18 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .qfull .eyebrow::before { background: #e9b48a; }
       .qfull blockquote { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 4.3vw, 3.4rem); line-height: 1.22; letter-spacing: -.01em; }
       .qfull figcaption { margin: 1.75rem auto 0; max-width: 40rem; color: rgba(255,255,255,.85); font-size: 1.1rem; }
+      /* Corail #ef8b5c : boutons et touches de couleur. Texte foncé sur le corail pour rester lisible (contraste 7:1). */
+      .btn { background: var(--punch); border-color: var(--punch); color: var(--ink); }
+      .btn:hover { background: var(--punch-dark); border-color: var(--punch-dark); }
+      .btn.alt { background: #fff; color: var(--ink); border-color: var(--line); }
+      .btn.alt:hover { background: #fff; border-color: var(--punch); }
+      .deep .btn.alt { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
+      .eyebrow::before, .qfull .eyebrow::before { background: var(--punch); }
+      .langs a[aria-current] { background: var(--punch); color: var(--ink); }
+      .tcards .icon, .sub .icon { color: var(--punch-dark); }
+      .reassure li::before { background: rgba(239, 139, 92, .18); color: #b9532a; }
+      .cols .num { color: var(--punch); }
+      .note { border-left-color: var(--punch); }
     </style>
   </head>
   <body>
