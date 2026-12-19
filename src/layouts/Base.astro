@@ -132,7 +132,6 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .menu > li > a { display: inline-flex; align-items: center; gap: .35rem; padding-block: .5rem; text-decoration: none; color: var(--text); font-size: .95rem; }
       .menu > li > a:hover { color: var(--ink); }
       .menu [aria-current='page'] { color: var(--ink); font-weight: 500; }
-      .menu .hl { color: var(--accent); font-weight: 500; }
       .chev { opacity: .6; transition: transform .15s; }
       .has-sub { position: relative; }
       .sub { position: absolute; z-index: 20; top: 100%; left: -1rem; min-width: 21rem; list-style: none; margin: 0; padding: .5rem; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 16px 40px rgba(31, 42, 35, .1); opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .15s, transform .15s, visibility .15s; }
@@ -277,7 +276,6 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
               </li>
               <li><a href={pageUrl(lang, 'pricing')} aria-current={page === 'pricing' ? 'page' : undefined}>{t.nav.pricing}</a></li>
               <li><a href={pageUrl(lang, 'contact')} aria-current={page === 'contact' ? 'page' : undefined}>{t.nav.contact}</a></li>
-              <li><a class="hl" href={contact.telegram} rel="noopener">Telegram</a></li>
             </ul>
           </nav>
           <span class="sep" aria-hidden="true"></span>
