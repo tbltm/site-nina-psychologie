@@ -207,8 +207,6 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .hero .lead { margin-inline: auto; }
       .hero .btns { justify-content: center; }
       .hero h1 { max-width: 24ch; margin-inline: auto; }
-      .rings { position: absolute; z-index: -1; left: 50%; top: 50%; width: min(620px, 120vw); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 1.5px solid rgba(63, 84, 68, .12); box-shadow: 0 0 0 48px rgba(255,255,255,.25), 0 0 0 49px rgba(63, 84, 68, .06); pointer-events: none; }
-      .rings::after { content: ''; position: absolute; inset: 44px; border-radius: 50%; border: 1px solid rgba(63, 84, 68, .1); }
       .reassure { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 2rem; margin: 2.5rem auto 0; padding: 1.5rem 0 0; border-top: 1px solid var(--line); max-width: 52rem; font-size: .95rem; }
       .reassure li { display: flex; align-items: center; gap: .55rem; color: var(--ink); }
       .reassure li::before { content: '✓'; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: rgba(63, 84, 68, .12); color: var(--accent); font-size: .75rem; }
