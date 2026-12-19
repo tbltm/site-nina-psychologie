@@ -30,6 +30,7 @@ export const ui = {
     telegram: 'Написати в Telegram',
     skip: 'Перейти до змісту',
     languages: 'Мова',
+    footer: { tagline: 'TODO', site: 'Сайт', contact: "Зв'язок", info: 'Інформація', follow: 'Соцмережі', form: 'Форма звʼязку', rights: 'Усі права захищені.' },
     form: { name: "Ім'я", email: 'Email', message: 'Повідомлення', send: 'Надіслати', privacy: 'Не вказуйте медичних даних у цьому повідомленні.' },
   },
   ru: {
@@ -38,6 +39,7 @@ export const ui = {
     telegram: 'Написать в Telegram',
     skip: 'Перейти к содержанию',
     languages: 'Язык',
+    footer: { tagline: 'TODO', site: 'Сайт', contact: 'Связь', info: 'Информация', follow: 'Соцсети', form: 'Форма связи', rights: 'Все права защищены.' },
     form: { name: 'Имя', email: 'Email', message: 'Сообщение', send: 'Отправить', privacy: 'Пожалуйста, не указывайте медицинские данные в этом сообщении.' },
   },
   en: {
@@ -46,6 +48,7 @@ export const ui = {
     telegram: 'Message on Telegram',
     skip: 'Skip to content',
     languages: 'Language',
+    footer: { tagline: 'Online psychological support in Ukrainian and Russian, for people going through a difficult stage of life.', site: 'Site', contact: 'Contact', info: 'Information', follow: 'Social media', form: 'Contact form', rights: 'All rights reserved.' },
     form: { name: 'Name', email: 'Email', message: 'Message', send: 'Send', privacy: 'Please do not include health information in this message.' },
   },
 } satisfies Record<Locale, unknown>;
@@ -53,6 +56,8 @@ export const ui = {
 /** Coordonnées : à compléter. */
 export const contact = {
   telegram: 'https://t.me/TODO',
+  instagram: 'https://www.instagram.com/TODO',
+  threads: 'https://www.threads.com/@TODO',
   bookingUrl: 'https://cal.com/TODO',
   email: 'TODO@example.com',
 };

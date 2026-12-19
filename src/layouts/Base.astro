@@ -6,6 +6,7 @@ import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/cyrillic-400.css';
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/cyrillic-500.css';
+import SocialIcon from '../components/SocialIcon.astro';
 import { preview, locales, hreflang, ogLocale, ui, pages, pageUrl, contact, defaultLocale, type Locale, type PageKey } from '../i18n/config';
 
 interface Props {
@@ -163,9 +164,19 @@ const isHome = page === '';
       input, textarea { font: inherit; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: var(--r-field); background: #fff; color: var(--ink); }
       button.btn { font: inherit; font-weight: 500; cursor: pointer; justify-self: start; }
 
-      footer { background: var(--footer); color: var(--footer-text); padding-block: 3rem; font-size: .9rem; }
-      footer a { color: var(--footer-text); }
-      footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
+      footer { background: var(--footer); color: #c9d3ca; padding-block: 4.5rem 2rem; font-size: .95rem; }
+      footer a { color: var(--footer-text); text-decoration: none; }
+      footer a:hover { color: #fff; text-decoration: underline; }
+      footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+      .foot { display: grid; gap: 2.5rem; }
+      @media (min-width: 860px) { .foot { grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; } }
+      .foot .brand { color: #fff; font-size: 1.6rem; }
+      .foot-brand p { margin: .9rem 0 1.5rem; max-width: 22rem; line-height: 1.6; }
+      .foot-title { margin: 0 0 1.1rem; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: #9fb0a2; }
+      .social { display: flex !important; gap: .6rem !important; }
+      .social a { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 12px; border: 1px solid rgba(255,255,255,.22); color: var(--footer-text); }
+      .social a:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.45); }
+      .foot-bottom { margin: 3.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.14); font-size: .85rem; color: #9fb0a2; }
       /* Inspirations : cercles concentriques (candicebaralon.fr), bande de réassurance et bandes foncées (mixt.care). */
       .eyebrow::before { content: ''; display: inline-block; width: .45rem; height: .45rem; border-radius: 50%; background: #c08a5b; margin-right: .6rem; vertical-align: middle; }
       .hero { position: relative; isolation: isolate; overflow: hidden; display: block; text-align: center; padding-block: clamp(4rem, 9vw, 7rem) clamp(4rem, 8vw, 6rem); }
@@ -254,11 +265,34 @@ const isHome = page === '';
       )}
     </main>
     <footer>
-      <div class="wrap">
-        <span>© {new Date().getFullYear()} Nina TODO</span>
-        <a href={contact.telegram} rel="noopener">Telegram</a>
-        <a href={pageUrl(lang, 'legal')}>{t.nav.legal}</a>
+      <div class="wrap foot">
+        <div class="foot-brand">
+          <a class="brand" href={pageUrl(lang, '')}>Nina</a>
+          <p>{t.footer.tagline}</p>
+          <ul class="social" aria-label={t.footer.follow}>
+            <li><a href={contact.instagram} rel="noopener me" aria-label="Instagram"><SocialIcon name="instagram" /></a></li>
+            <li><a href={contact.threads} rel="noopener me" aria-label="Threads"><SocialIcon name="threads" /></a></li>
+            <li><a href={contact.telegram} rel="noopener me" aria-label="Telegram"><SocialIcon name="telegram" /></a></li>
+          </ul>
+        </div>
+        <nav aria-label={t.footer.site}>
+          <p class="foot-title">{t.footer.site}</p>
+          <ul>{(['about', 'services', 'pricing'] as const).map((p) => <li><a href={pageUrl(lang, p)}>{t.nav[p]}</a></li>)}</ul>
+        </nav>
+        <div>
+          <p class="foot-title">{t.footer.contact}</p>
+          <ul>
+            <li><a href={contact.bookingUrl} rel="noopener">{t.cta}</a></li>
+            <li><a href={contact.telegram} rel="noopener">Telegram</a></li>
+            <li><a href={pageUrl(lang, 'contact')}>{t.footer.form}</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="foot-title">{t.footer.info}</p>
+          <ul><li><a href={pageUrl(lang, 'legal')}>{t.nav.legal}</a></li></ul>
+        </div>
       </div>
+      <div class="wrap"><p class="foot-bottom">© {new Date().getFullYear()} Nina TODO. {t.footer.rights}</p></div>
     </footer>
   </body>
 </html>
