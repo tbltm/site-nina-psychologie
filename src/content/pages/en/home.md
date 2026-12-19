@@ -7,6 +7,10 @@ home:
   intro: "Psychological support for people going through a difficult stage of life, at home or abroad."
   quote: "“I’ve been here for years, but I still feel like I don’t belong anywhere.”"
   quoteNote: "You are not the only one. Many people who live far from home feel this way, and it can change."
+  reassurance:
+    - "50-minute video sessions"
+    - "In Ukrainian or Russian"
+    - "Confidential, wherever you live"
   topicsTitle: "What I can help with"
   topics:
     - "Life crises and turning points"

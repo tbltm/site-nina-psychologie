@@ -100,7 +100,7 @@ const isHome = page === '';
         --footer: #2f3a33; --footer-text: #e8ede6;
         --serif: 'Lora', Georgia, 'Times New Roman', serif;
         --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-        --r-btn: 14px; --r-card: 24px; --r-quote: 28px;
+        --r-btn: 999px; --r-field: 14px; --r-card: 24px; --r-quote: 28px;
         --space: clamp(4rem, 9vw, 7.5rem);
         color-scheme: light;
       }
@@ -159,12 +159,40 @@ const isHome = page === '';
       .prose h2 { margin-top: 3rem; font-size: 1.6rem; }
       form { display: grid; gap: 1rem; margin-top: 2rem; }
       label { display: grid; gap: .35rem; font-weight: 500; color: var(--ink); }
-      input, textarea { font: inherit; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: var(--r-btn); background: #fff; color: var(--ink); }
+      input, textarea { font: inherit; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: var(--r-field); background: #fff; color: var(--ink); }
       button.btn { font: inherit; font-weight: 500; cursor: pointer; justify-self: start; }
 
       footer { background: var(--footer); color: var(--footer-text); padding-block: 3rem; font-size: .9rem; }
       footer a { color: var(--footer-text); }
       footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
+      /* Inspirations : cercles concentriques (candicebaralon.fr), bande de réassurance et bandes foncées (mixt.care). */
+      .eyebrow::before { content: ''; display: inline-block; width: .45rem; height: .45rem; border-radius: 50%; background: #c08a5b; margin-right: .6rem; vertical-align: middle; }
+      .hero { position: relative; isolation: isolate; overflow: hidden; display: block; text-align: center; padding-block: clamp(4rem, 9vw, 7rem) clamp(4rem, 8vw, 6rem); }
+      .hero .lead { margin-inline: auto; }
+      .hero .btns { justify-content: center; }
+      .hero h1 { max-width: 24ch; margin-inline: auto; }
+      .rings { position: absolute; z-index: -1; left: 50%; top: 50%; width: min(620px, 120vw); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 1.5px solid rgba(63, 84, 68, .12); box-shadow: 0 0 0 48px rgba(255,255,255,.25), 0 0 0 49px rgba(63, 84, 68, .06); pointer-events: none; }
+      .rings::after { content: ''; position: absolute; inset: 44px; border-radius: 50%; border: 1px solid rgba(63, 84, 68, .1); }
+      .reassure { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 2rem; margin: 2.5rem auto 0; padding: 1.5rem 0 0; border-top: 1px solid var(--line); max-width: 52rem; font-size: .95rem; }
+      .reassure li { display: flex; align-items: center; gap: .55rem; color: var(--ink); }
+      .reassure li::before { content: '✓'; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: rgba(63, 84, 68, .12); color: var(--accent); font-size: .75rem; }
+      .bigquote { max-width: 40rem; margin: 0 auto; text-align: center; }
+      .bigquote blockquote { margin: 0 0 1.25rem; font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.4; color: var(--ink); }
+      .bigquote p { margin: 0; color: var(--muted); }
+      .deep { background: var(--accent); color: #e3eae4; }
+      .deep h2, .deep h3 { color: #fff; }
+      .deep .steps li { background: transparent; border-radius: 0; padding: 1.5rem 0 0; border-top: 1px solid rgba(255,255,255,.25); }
+      .deep .steps li::before { color: #e9d9c3; font-family: var(--serif); font-size: 1.1rem; }
+      .deep .btn.alt { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
+      details { border-bottom: 1px solid var(--line); padding: 1.1rem 0; }
+      summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; font-family: var(--serif); font-size: 1.15rem; color: var(--ink); }
+      summary::-webkit-details-marker { display: none; }
+      summary::after { content: '+'; color: var(--accent); font-family: var(--sans); }
+      details[open] summary::after { content: '−'; }
+      details p { margin: .75rem 0 0; }
+      .trust { font-size: .85rem; color: var(--muted); }
+      .head-cta { padding: .6rem 1.1rem; font-size: .9rem; }
+      @media (max-width: 760px) { .head-cta { display: none; } }
     </style>
   </head>
   <body>
@@ -184,12 +212,13 @@ const isHome = page === '';
               <li><a href={pageUrl(l, page)} hreflang={hreflang[l]} lang={l} aria-current={l === lang ? 'page' : undefined}>{l}</a></li>
             ))}
           </ul>
+          <a class="btn head-cta" href={contact.bookingUrl} rel="noopener">{t.cta}</a>
         </div>
     </header>
     <main id="main">
       <slot />
       {!isHome && (
-        <section class="band sand center">
+        <section class="band deep center">
           <div class="wrap">
             <div class="btns" style="justify-content:center;margin:0">
               <a class="btn" href={contact.bookingUrl} rel="noopener">{t.cta}</a>

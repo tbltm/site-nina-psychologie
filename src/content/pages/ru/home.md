@@ -7,6 +7,7 @@ home:
   intro: "TODO"
   quote: "TODO"
   quoteNote: "TODO"
+  reassurance: ["TODO", "TODO", "TODO"]
   topicsTitle: "TODO"
   topics: ["TODO", "TODO", "TODO", "TODO", "TODO"]
   stepsTitle: "TODO"

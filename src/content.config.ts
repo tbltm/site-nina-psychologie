@@ -20,6 +20,7 @@ const pages = defineCollection({
         intro: z.string(),
         quote: z.string(),
         quoteNote: z.string(),
+        reassurance: z.array(z.string()).max(3),
         topicsTitle: z.string(),
         topics: z.array(z.string()).min(1),
         stepsTitle: z.string(),

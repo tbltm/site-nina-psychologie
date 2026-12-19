@@ -21,21 +21,25 @@ const f = ui[lang].form;
   {home ? (
     <>
       <section class="sand"><div class="wrap hero">
-        <div>
-          <p class="eyebrow">{home.eyebrow}</p>
-          <h1>{heading}</h1>
-          <p class="lead">{home.intro}</p>
-          <div class="btns">
-            <a class="btn" href={contact.bookingUrl} rel="noopener">{t.cta}</a>
-            <a class="btn alt" href={contact.telegram} rel="noopener">{t.telegram}</a>
-          </div>
+        <span class="rings" aria-hidden="true"></span>
+        <p class="eyebrow">{home.eyebrow}</p>
+        <h1>{heading}</h1>
+        <p class="lead">{home.intro}</p>
+        <div class="btns">
+          <a class="btn" href={contact.bookingUrl} rel="noopener">{t.cta}</a>
+          <a class="btn alt" href={contact.telegram} rel="noopener">{t.telegram}</a>
         </div>
-        <figure class="quote">
+        {home.reassurance.length > 0 && (
+          <ul class="reassure">{home.reassurance.map((r) => <li>{r}</li>)}</ul>
+        )}
+      </div></section>
+      <section class="band">
+        <figure class="wrap bigquote">
           <blockquote>{home.quote}</blockquote>
           <p>{home.quoteNote}</p>
         </figure>
-      </div></section>
-      <section class="band">
+      </section>
+      <section class="band sand">
         <div class="wrap">
           <h2>{home.topicsTitle}</h2>
           <ul class="topics">
@@ -43,7 +47,7 @@ const f = ui[lang].form;
           </ul>
         </div>
       </section>
-      <section class="band sand">
+      <section class="band deep">
         <div class="wrap">
           <h2>{home.stepsTitle}</h2>
           <ol class="steps">
@@ -68,7 +72,7 @@ const f = ui[lang].form;
         <Content />
         {faq?.length && (
           <section>
-            {faq.map((item) => (<><h2>{item.q}</h2><p>{item.a}</p></>))}
+            {faq.map((item) => (<details><summary>{item.q}</summary><p>{item.a}</p></details>))}
           </section>
         )}
         {page === 'contact' && (
@@ -76,7 +80,7 @@ const f = ui[lang].form;
             <label>{f.name}<input name="name" autocomplete="name" required /></label>
             <label>{f.email}<input name="email" type="email" autocomplete="email" required /></label>
             <label>{f.message}<textarea name="message" rows="5" required></textarea></label>
-            <small>{f.privacy}</small>
+            <small class="trust">{f.privacy}</small>
             <button class="btn" type="submit">{f.send}</button>
           </form>
         )}
