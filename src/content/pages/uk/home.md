@@ -27,7 +27,9 @@ home:
     - { title: "TODO", text: "TODO" }
     - { title: "TODO", text: "TODO" }
   stepsOutro: "TODO"
+  aboutEyebrow: "TODO"
   aboutTitle: "TODO"
-  aboutText: "TODO"
+  aboutText: ["TODO"]
+  aboutPhotoAlt: "TODO"
   aboutLink: "TODO"
 ---

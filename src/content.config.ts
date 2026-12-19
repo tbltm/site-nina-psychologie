@@ -32,8 +32,11 @@ const pages = defineCollection({
         stepLabel: z.string(), // ex. « Step » : affiché « Step 1 », « Step 2 »…
         steps: z.array(z.object({ title: z.string(), text: z.string() })).min(3).max(4),
         stepsOutro: z.string().optional(),
+        aboutEyebrow: z.string(),
         aboutTitle: z.string(),
-        aboutText: z.string(),
+        aboutText: z.array(z.string()).min(1), // un élément = un paragraphe
+        aboutPhoto: z.string().optional(), // ex. /images/nina.webp (dans public/) ; sinon emplacement vide
+        aboutPhotoAlt: z.string().optional(),
         aboutLink: z.string(),
       })
       .optional(),

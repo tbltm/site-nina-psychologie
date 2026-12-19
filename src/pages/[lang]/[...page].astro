@@ -74,13 +74,19 @@ const f = ui[lang].form;
           {home.stepsOutro && <p class="note">{home.stepsOutro}</p>}
         </div>
       </section>
-      <section class="band center">
-        <div class="wrap">
-          <div class="narrow">
-            <h2>{home.aboutTitle}</h2>
-            <p class="lead" style="margin-inline:auto">{home.aboutText}</p>
-            <p><a href={pageUrl(lang, 'about')}>{home.aboutLink} →</a></p>
+      <section class="band sand">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow">{home.aboutEyebrow}</p>
+            <h2 class="big">{home.aboutTitle}</h2>
+            {home.aboutText.map((para) => <p>{para}</p>)}
+            <p class="more"><a href={pageUrl(lang, 'about')}>{home.aboutLink} →</a></p>
           </div>
+          {home.aboutPhoto ? (
+            <img class="portrait" src={home.aboutPhoto} alt={home.aboutPhotoAlt ?? ''} width="560" height="700" loading="lazy" decoding="async" />
+          ) : (
+            <div class="portrait placeholder" role="img" aria-label={home.aboutPhotoAlt ?? ''}></div>
+          )}
         </div>
       </section>
     </>

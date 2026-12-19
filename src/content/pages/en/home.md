@@ -44,7 +44,12 @@ home:
     - title: "We continue together"
       text: "Regular sessions at your pace, adjusted as things change."
   stepsOutro: "You can pause or stop at any time, without having to explain why."
+  aboutEyebrow: "In a few words"
   aboutTitle: "I live in emigration myself"
-  aboutText: "I studied psychology in Ukraine and work with a CBT approach. I know from the inside what it means to rebuild your life far from home."
+  aboutText:
+    - "I studied psychology at Nizhyn State University in Ukraine and work with a cognitive behavioural (CBT) approach: concrete, structured and focused on what you can change."
+    - "Like many of the people I support, I have rebuilt my life far from home. I know from the inside the fatigue of paperwork, the longing for home and the feeling of being between two worlds."
+    - "Today I offer online sessions in Ukrainian and Russian, wherever you live, at a pace that suits you."
+  aboutPhotoAlt: "Portrait of Nina"
   aboutLink: "More about me"
 ---
