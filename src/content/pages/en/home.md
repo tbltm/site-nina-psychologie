@@ -15,7 +15,7 @@ home:
   quoteNote: "You are not the only one. Many people feel this way, and it can change."
   reassurance:
     - { text: "50-minute video sessions", icon: "headset" }
-    - "In Ukrainian or Russian"
+    - { text: "In Ukrainian or Russian", icon: "languages" }
     - "Confidential, wherever you live"
   topicsTitle: "What I can help with"
   topicsIntro: "Common situations, explained simply."
