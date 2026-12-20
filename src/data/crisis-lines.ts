@@ -1,0 +1,36 @@
+// Numéros d'urgence et lignes d'écoute affichés quand un visiteur indique être en danger.
+// Sources : Wikipedia « List of suicide crisis lines », lifelineukraine.com, findahelpline.com (décembre 2026).
+// À revérifier avant le lancement : ces numéros changent.
+export interface CrisisLine { country: string; emergency: string; lines: string }
+export const crisisLines: CrisisLine[] = [
+  { country: 'Ukraine', emergency: '112', lines: 'Lifeline Ukraine: 7333 (24/7)' },
+  { country: 'Austria', emergency: '112', lines: 'Telefonseelsorge: 142' },
+  { country: 'Belgium', emergency: '112', lines: 'Zelfmoordlijn: 1813 · Centre de Prévention du Suicide: 0800 32 123' },
+  { country: 'Bulgaria', emergency: '112', lines: 'Bulgarian Red Cross: 0800 114 66' },
+  { country: 'Croatia', emergency: '112', lines: 'Plavi telefon: 01 4833 888' },
+  { country: 'Cyprus', emergency: '112', lines: 'Cyprus Samaritans: 8000 7773' },
+  { country: 'Czech Republic', emergency: '112', lines: 'Linka pro dospělé: 116 123' },
+  { country: 'Denmark', emergency: '112', lines: 'Livslinien: 70 201 201' },
+  { country: 'Estonia', emergency: '112', lines: 'Hingehoiutelefon: 116 123 · Eluliin: 655 8088' },
+  { country: 'Finland', emergency: '112', lines: 'MIELI: 09 2525 0111' },
+  { country: 'France', emergency: '112', lines: 'Prévention du suicide: 3114' },
+  { country: 'Germany', emergency: '112', lines: 'Telefonseelsorge: 0800 111 0 111 · 0800 111 0 222 · 116 123' },
+  { country: 'Greece', emergency: '112', lines: 'Suicide helpline: 1018' },
+  { country: 'Hungary', emergency: '112', lines: 'LESZ: 116 123' },
+  { country: 'Ireland', emergency: '112', lines: 'Samaritans: 116 123 · text HELLO to 50808' },
+  { country: 'Italy', emergency: '112', lines: 'Samaritans Onlus: 800 86 00 22 · 06 77208977' },
+  { country: 'Latvia', emergency: '112', lines: 'Skalbes: 67 222 922 · 27 722 292' },
+  { country: 'Lithuania', emergency: '112', lines: 'Vilties linija: 116 123' },
+  { country: 'Luxembourg', emergency: '112', lines: 'SOS Détresse: 45 45 45' },
+  { country: 'Malta', emergency: '112', lines: 'Appoġġ support line: 179' },
+  { country: 'Netherlands', emergency: '112', lines: '113 Zelfmoordpreventie: 113 · 0800 0113' },
+  { country: 'Poland', emergency: '112', lines: 'Adults: 116 123 · ITAKA: 800 70 2222' },
+  { country: 'Portugal', emergency: '112', lines: 'SOS Voz Amiga: 213 544 545 · Voz de Apoio: 225 50 60 70' },
+  { country: 'Romania', emergency: '112', lines: 'Suicide prevention: 0800 801 200' },
+  { country: 'Slovakia', emergency: '112', lines: 'IPčko: 0800 500 333 (24/7) · Nezábudka, in Ukrainian: 0800 222 450' },
+  { country: 'Slovenia', emergency: '112', lines: 'Samarijan: 116 123 · Klic v duševni stiski: 01 520 99 00' },
+  { country: 'Spain', emergency: '112', lines: 'Línea 024: 024 · Teléfono de la Esperanza: 717 003 717' },
+  { country: 'Sweden', emergency: '112', lines: 'Självmordslinjen: 90101' },
+  { country: 'United States', emergency: '911', lines: '988 Suicide & Crisis Lifeline: 988 (call or text)' },
+  { country: 'Canada', emergency: '911', lines: '988 Suicide Crisis Helpline: 988 (call or text)' },
+];

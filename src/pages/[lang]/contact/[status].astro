@@ -1,0 +1,29 @@
+---
+// Pages affichées après l'envoi du formulaire : /<langue>/contact/sent/ et /<langue>/contact/error/.
+import Base from '../../../layouts/Base.astro';
+import { locales, ui, contact, pageUrl, type Locale } from '../../../i18n/config';
+import { qform } from '../../../i18n/qform';
+
+export function getStaticPaths() {
+  return locales.flatMap((lang) => ['sent', 'error'].map((status) => ({ params: { lang, status }, props: { lang, status } })));
+}
+const { lang, status } = Astro.props as { lang: Locale; status: 'sent' | 'error' };
+const t = qform[lang];
+const s = status === 'sent' ? t.sent : t.error;
+---
+<Base lang={lang} page="contact" title={`${s.title} | Nina`} description={s.text} noindex>
+  <div class="wrap prose">
+    <div class="narrow">
+      <h1>{s.title}</h1>
+      <p>{s.text}</p>
+      <div class="btns">
+        {status === 'sent' ? (
+          <a class="btn" href={contact.bookingUrl} rel="noopener">{ui[lang].cta}</a>
+        ) : (
+          <a class="btn" href={`${pageUrl(lang, 'contact')}#form`}>{t.error.back}</a>
+        )}
+        <a class="btn alt" href={contact.telegram} rel="noopener">{ui[lang].telegram}</a>
+      </div>
+    </div>
+  </div>
+</Base>

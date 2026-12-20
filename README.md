@@ -35,3 +35,17 @@ Les `TODO` dans le code et le contenu : nom, domaine, liens, textes, service de 
 
 - Hébergé comme site statique sur Cloudflare (Workers, fichiers statiques) : configuration dans `wrangler.jsonc`. Commande de build : `npm run build`, commande de déploiement : `npx wrangler deploy`, dossier de sortie : `dist`. La version de Node est fixée dans `.node-version`.
 - **Préversion** : le site est fermé aux moteurs et aux assistants IA (en-tête `X-Robots-Tag` dans `public/_headers`, balise meta noindex et `robots.txt` « Disallow: / »). Le jour du lancement : passer `preview` à `false` dans `src/i18n/config.ts`, supprimer `public/_headers` et remplacer `SITE` dans `astro.config.mjs` par le vrai domaine.
+
+## Formulaire de qualification (page Contact)
+
+Le formulaire (`src/components/QualificationForm.astro`) n'utilise aucun JavaScript. Il envoie les réponses à
+`/api/contact`, traité par `worker/index.js`, qui envoie un email à Nina puis redirige vers
+`/<langue>/contact/sent/` (ou `/error/`). Rien n'est stocké.
+
+Pour activer l'envoi (une fois le nom de domaine sur Cloudflare) :
+1. Cloudflare > Email Service : ajouter le domaine du site (onboarding du domaine d'envoi).
+2. Vérifier l'adresse email de Nina comme destinataire (obligatoire sur l'offre gratuite).
+3. Workers > site-nina-psychologie > Settings > Variables : `MAIL_FROM` (ex. `form@<domaine>`) et `MAIL_TO` (adresse de Nina).
+
+Tant que ce n'est pas fait, un envoi renvoie vers la page d'erreur.
+Les numéros de crise sont dans `src/data/crisis-lines.ts` (à revérifier avant le lancement).
