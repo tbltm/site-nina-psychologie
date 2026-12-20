@@ -29,7 +29,7 @@ home:
     - id: "emigration"
       title: "Emigration and starting over"
       text: "Homesickness, paperwork, a new language: rebuilding a life far from home."
-      icon: "suitcase"
+      icon: "tickets"
     - id: "midlife"
       title: "Midlife and age-related changes"
       text: "When old answers no longer fit and you wonder what comes next."

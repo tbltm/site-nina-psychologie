@@ -15,7 +15,7 @@ home:
   topicsLimits: "TODO"
   topics:
     - { id: "crises", title: "TODO", text: "TODO", icon: "compass" }
-    - { id: "emigration", title: "TODO", text: "TODO", icon: "suitcase" }
+    - { id: "emigration", title: "TODO", text: "TODO", icon: "tickets" }
     - { id: "midlife", title: "TODO", text: "TODO", icon: "hourglass" }
     - { id: "stuck", title: "TODO", text: "TODO", icon: "knot" }
     - { id: "confidence", title: "TODO", text: "TODO", icon: "sprout" }
