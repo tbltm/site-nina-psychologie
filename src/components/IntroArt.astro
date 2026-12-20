@@ -1,0 +1,50 @@
+---
+// Illustration de l'écran d'accueil du formulaire : un paysage calme au lever du soleil, un chemin qui s'ouvre.
+// Dessinée pour le site (aucune image externe, aucun droit à vérifier), aux couleurs sable, sauge et corail.
+---
+<svg class="intro-art" viewBox="0 0 600 720" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3e3d3" />
+      <stop offset=".55" stop-color="#f7ece1" />
+      <stop offset="1" stop-color="#f6f1e9" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ef8b5c" stop-opacity=".45" />
+      <stop offset="1" stop-color="#ef8b5c" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="path" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f1e9" stop-opacity=".2" />
+      <stop offset="1" stop-color="#f6f1e9" stop-opacity=".95" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="720" fill="url(#sky)" />
+  <circle class="a-glow" cx="372" cy="318" r="190" fill="url(#glow)" />
+  <circle class="a-sun" cx="372" cy="318" r="66" fill="#ef8b5c" />
+  <g class="a-birds" fill="none" stroke="#3f5444" stroke-width="2.2" stroke-linecap="round" opacity=".55">
+    <path d="M150 190q9-8 18 0q9-8 18 0" />
+    <path d="M200 160q6-5 12 0q6-5 12 0" />
+  </g>
+  <path d="M0 400C90 360 170 372 250 392S430 430 600 372V720H0Z" fill="#c9d2c3" />
+  <path d="M0 452C120 418 220 446 320 462S500 470 600 432V720H0Z" fill="#8fa38f" />
+  <path d="M0 520C110 492 230 520 330 540S510 548 600 512V720H0Z" fill="#5f7663" />
+  <path d="M0 596C140 566 260 590 360 612S520 624 600 596V720H0Z" fill="#3f5444" />
+  <path d="M0 660C150 640 280 652 380 676S540 690 600 670V720H0Z" fill="#2f3f33" />
+  <path class="a-path" d="M318 720C300 680 250 652 268 612S356 566 340 530S290 500 308 470" fill="none" stroke="url(#path)" stroke-width="16" stroke-linecap="round" />
+  <circle cx="308" cy="466" r="6" fill="#ef8b5c" />
+</svg>
+<style>
+  .intro-art { display: block; width: 100%; height: 100%; }
+  .a-sun, .a-glow { transform-box: fill-box; transform-origin: center; animation: rise 2.4s cubic-bezier(.2, .7, .2, 1) both; }
+  .a-glow { animation-name: rise, breathe; animation-duration: 2.4s, 6s; animation-delay: 0s, 2.4s; animation-iteration-count: 1, infinite; animation-direction: normal, alternate; }
+  .a-path { stroke-dasharray: 520; stroke-dashoffset: 520; animation: draw 2.6s .6s ease-out forwards; }
+  .a-birds { animation: drift 9s ease-in-out infinite alternate; }
+  @keyframes rise { from { transform: translateY(70px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes breathe { from { transform: scale(1); } to { transform: scale(1.08); } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes drift { from { transform: translate(0, 0); } to { transform: translate(24px, -8px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .a-sun, .a-glow, .a-birds { animation: none; }
+    .a-path { animation: none; stroke-dashoffset: 0; }
+  }
+</style>

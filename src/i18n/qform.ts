@@ -2,7 +2,7 @@ import type { Locale } from './config';
 
 // Textes du formulaire de qualification. uk et ru reprennent l'anglais en attendant la traduction (TODO).
 const en = {
-  intro: { title: 'A few questions before we talk', text: 'It takes about two minutes. There are no right or wrong answers, and you don’t need to describe your situation: we will talk about it together.', start: 'Start' },
+  intro: { eyebrow: 'Before our first session', facts: ['About 2 minutes', '10 short questions', 'Confidential'], title: 'A few questions before we talk', text: 'It takes about two minutes. There are no right or wrong answers, and you don’t need to describe your situation: we will talk about it together.', start: 'Start' },
   next: 'Continue',
   back: 'Back',
   keyHint: 'press',

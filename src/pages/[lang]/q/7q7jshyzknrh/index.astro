@@ -2,6 +2,7 @@
 // Formulaire de qualification immersif (une question par écran). Adresse privée : envoyée par Nina par email,
 // jamais en lien sur le site, jamais indexée. Sans JavaScript, toutes les questions s'affichent à la suite.
 import Immersive from '../../../../layouts/Immersive.astro';
+import IntroArt from '../../../../components/IntroArt.astro';
 import options from '../../../../data/qform.json';
 import { crisisLines } from '../../../../data/crisis-lines';
 import { qform } from '../../../../i18n/qform';
@@ -35,10 +36,15 @@ const groups = {
     <input type="hidden" name="lang" value={lang} />
     <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
 
-    <section class="scr" data-k="intro">
-      <h1 tabindex="-1">{t.intro.title}</h1>
-      <p class="lead">{t.intro.text}</p>
-      <button type="button" class="go" data-next>{t.intro.start} <span aria-hidden="true">→</span></button>
+    <section class="scr intro" data-k="intro">
+      <div class="intro-text">
+        <p class="eyebrow">Nina · {t.intro.eyebrow}</p>
+        <h1 tabindex="-1">{t.intro.title}</h1>
+        <p class="lead">{t.intro.text}</p>
+        <button type="button" class="go" data-next>{t.intro.start} <span aria-hidden="true">→</span></button>
+        <ul class="facts">{t.intro.facts.map((f) => <li>{f}</li>)}</ul>
+      </div>
+      <div class="intro-visual"><IntroArt /></div>
     </section>
 
     {([['age', t.age.q], ['danger', t.danger.q], ['topic', t.topic.q], ['duration', t.duration.q], ['help', t.help.q], ['before', t.before.q], ['language', t.language.q]] as const).map(([k, q]) => (
@@ -103,6 +109,16 @@ const groups = {
     .back.on { visibility: visible; }
     .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(63, 84, 68, .12); }
     .bar span { display: block; height: 100%; width: 0; background: var(--punch); transition: width .5s cubic-bezier(.4, 0, .2, 1); }
+    .imm:has(.intro.on) { max-width: 76rem; }
+    .intro { gap: 3rem; }
+    @media (min-width: 900px) { .intro.on, :global(html:not(.js)) .intro { flex-direction: row; align-items: center; } .intro-text { flex: 1 1 0; } .intro-visual { flex: 1 1 0; } }
+    .intro-visual { border-radius: 28px; overflow: hidden; aspect-ratio: 5 / 6; max-height: 70vh; box-shadow: 0 30px 60px -30px rgba(47, 63, 51, .35); }
+    @media (max-width: 899px) { .intro-visual { order: -1; aspect-ratio: 16 / 10; } }
+    .eyebrow { display: flex; align-items: center; gap: .55rem; margin: 0 0 1.25rem; font-size: .8rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .eyebrow::before { content: ''; width: .45rem; height: .45rem; border-radius: 50%; background: var(--punch); }
+    .facts { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; padding: 0; margin: 1.75rem 0 0; font-size: .92rem; color: var(--muted); }
+    .facts li::before { content: '✓'; color: var(--punch-dark); margin-right: .45rem; }
+    .intro .go { margin-top: 0; }
     .imm { max-width: 44rem; margin: 0 auto; padding: 7rem clamp(1.25rem, 5vw, 2rem) 4rem; }
     .scr { min-height: calc(100vh - 11rem); min-height: calc(100svh - 11rem); display: flex; flex-direction: column; justify-content: center; padding: 2rem 0; }
     h1, h2 { font-family: var(--serif); font-weight: 500; color: var(--ink); line-height: 1.2; letter-spacing: -.01em; margin: 0 0 1.75rem; outline: none; }
