@@ -297,8 +297,11 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .qrot { display: grid; }
       .qrot .qitem { grid-area: 1 / 1; opacity: 0; align-self: center; will-change: opacity, transform; }
       .qrot .qitem:only-child { opacity: 1; }
-      .qdots { display: flex; justify-content: center; gap: .5rem; margin-top: 2rem; }
-      .qdots span { width: .5rem; height: .5rem; border-radius: 50%; background: rgba(255,255,255,.3); }
+      .qpick { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+      .qdots { display: flex; justify-content: center; gap: .35rem; margin-top: 1.6rem; }
+      /* Points cliquables : petite pastille visible, zone de clic plus large grâce à la bordure transparente */
+      .qdots label { width: .6rem; height: .6rem; box-sizing: content-box; border: .45rem solid transparent; background-clip: padding-box; border-radius: 50%; background-color: rgba(255,255,255,.3); cursor: pointer; transition: background-color .2s; }
+      .qdots label:hover { background-color: rgba(255,255,255,.7); }
       /* Animations réduites (réglage fréquent sous Windows) : simple fondu enchaîné, sans glissement ni flou (voir qcycle-soft). */
       .note-light { color: var(--muted); max-width: 52rem; margin-inline: auto; }
       /* Pages de contenu : listes, citations, tableau, encadré d'urgence. */

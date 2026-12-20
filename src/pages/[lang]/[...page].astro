@@ -30,11 +30,17 @@ const qKeyframes = nQ > 1 ? `
     ${pc(slot + fade)} { opacity: 0; transform: translateY(-14px); filter: blur(6px) }
     100% { opacity: 0; transform: translateY(-14px); filter: blur(6px) } }
   @keyframes qcycle-soft { 0% { opacity: 0 } ${pc(fade)} { opacity: 1 } ${pc(slot)} { opacity: 1 } ${pc(slot + fade)} { opacity: 0 } 100% { opacity: 0 } }
-  @keyframes qdot { 0% { background: rgba(255,255,255,.3) } ${pc(fade)} { background: #ef8b5c } ${pc(slot)} { background: #ef8b5c } ${pc(slot + fade)} { background: rgba(255,255,255,.3) } 100% { background: rgba(255,255,255,.3) } }
-  .qitem, .qdots span { animation-duration: ${nQ * 6}s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.4, 0, .2, 1); animation-fill-mode: both; }
+  @keyframes qdot { 0% { background-color: rgba(255,255,255,.3) } ${pc(fade)} { background-color: #ef8b5c } ${pc(slot)} { background-color: #ef8b5c } ${pc(slot + fade)} { background-color: rgba(255,255,255,.3) } 100% { background-color: rgba(255,255,255,.3) } }
+  .qitem, .qdots label { animation-duration: ${nQ * 6}s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.4, 0, .2, 1); animation-fill-mode: both; }
   .qitem { animation-name: qcycle; }
-  .qdots span { animation-name: qdot; }
-  @media (prefers-reduced-motion: reduce) { .qitem { animation-name: qcycle-soft; } }` : '';
+  .qdots label { animation-name: qdot; }
+  @media (prefers-reduced-motion: reduce) { .qitem { animation-name: qcycle-soft; } }
+  /* Clic sur un point : le défilement s'arrête et la citation choisie s'affiche */
+  .qfull-in:has(.qpick:checked) .qitem, .qfull-in:has(.qpick:checked) .qdots label { animation: none; }
+  .qfull-in:has(.qpick:checked) .qitem { opacity: 0; transform: translateY(8px); transition: opacity .6s ease, transform .6s ease; }
+  ${Array.from({ length: nQ }, (_, i) => `.qfull-in:has(#quote-${i}:checked) .qitem:nth-child(${i + 1}) { opacity: 1; transform: none; }
+  .qfull-in:has(#quote-${i}:checked) .qdots label:nth-child(${i + 1}) { background-color: #ef8b5c; }
+  .qfull-in:has(#quote-${i}:focus-visible) .qdots label:nth-child(${i + 1}) { outline: 2px solid #fff; outline-offset: 3px; }`).join('\n  ')}` : '';
 const f = ui[lang].form;
 ---
 <Base lang={lang} page={page} title={title} description={description} faq={faq}>
@@ -55,14 +61,17 @@ const f = ui[lang].form;
       <section class="qfull">
         <figure class="qfull-in">
           {home.quoteEyebrow && <p class="eyebrow">{home.quoteEyebrow}</p>}
+          {home.quotes.length > 1 && home.quotes.map((_, i) => (
+            <input class="qpick" type="radio" name="quote" id={`quote-${i}`} aria-label={`${i + 1} / ${home.quotes.length}`} />
+          ))}
           <div class="qrot" style={`--n:${home.quotes.length}`}>
             {home.quotes.map((q, i) => (
-              <blockquote class="qitem" style={`animation-delay:${i * 6}s`} aria-hidden={i > 0 ? 'true' : undefined}>{q}</blockquote>
+              <blockquote class="qitem" style={`animation-delay:${i * 6}s`}>{q}</blockquote>
             ))}
           </div>
           {home.quotes.length > 1 && (
             <div class="qdots" aria-hidden="true">
-              {home.quotes.map((_, i) => <span style={`animation-delay:${i * 6}s`}></span>)}
+              {home.quotes.map((_, i) => <label for={`quote-${i}`} style={`animation-delay:${i * 6}s`}></label>)}
             </div>
           )}
           <style set:html={qKeyframes}></style>
