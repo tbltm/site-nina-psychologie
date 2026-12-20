@@ -2,7 +2,6 @@
 import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
-import QualificationForm from '../../components/QualificationForm.astro';
 import { locales, pages, ui, contact, pageUrl, type Locale, type PageKey } from '../../i18n/config';
 
 export function getStaticPaths() {
@@ -151,7 +150,12 @@ const f = ui[lang].form;
             {faq.map((item) => (<details><summary>{item.q}</summary><p>{item.a}</p></details>))}
           </section>
         )}
-        {page === 'contact' && <QualificationForm lang={lang} />}
+        {page === 'contact' && (
+          <div class="btns">
+            <a class="btn" href={contact.bookingUrl} rel="noopener">{t.cta}</a>
+            <a class="btn alt" href={contact.telegram} rel="noopener">{t.telegram}</a>
+          </div>
+        )}
       </div>
     </div>
   )}

@@ -1,0 +1,39 @@
+---
+// Mise en page plein écran du formulaire privé : pas de menu ni de pied de page, jamais indexée.
+import '@fontsource/lora/latin-500.css';
+import '@fontsource/lora/cyrillic-500.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/cyrillic-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/cyrillic-500.css';
+import type { Locale } from '../i18n/config';
+interface Props { lang: Locale; title: string }
+const { lang, title } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <style is:global>
+      :root {
+        --ink: #1f2a23; --text: #454d47; --muted: #6a716b; --sand: #f6f1e9; --line: #dcd3c5;
+        --accent: #3f5444; --accent-dark: #2f3f33; --punch: #ef8b5c; --punch-dark: #e5743f;
+        --serif: 'Lora', Georgia, serif; --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body { font: 400 1.0625rem/1.6 var(--sans); color: var(--text); background: var(--sand); }
+      a { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

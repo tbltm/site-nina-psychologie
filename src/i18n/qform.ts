@@ -2,6 +2,11 @@ import type { Locale } from './config';
 
 // Textes du formulaire de qualification. uk et ru reprennent l'anglais en attendant la traduction (TODO).
 const en = {
+  intro: { title: 'A few questions before we talk', text: 'It takes about two minutes. There are no right or wrong answers, and you don’t need to describe your situation: we will talk about it together.', start: 'Start' },
+  next: 'Continue',
+  back: 'Back',
+  keyHint: 'press',
+  stepOf: 'of',
   steps: ['Before we start', 'What brings you here', 'How to reach you'],
   age: { q: 'Are you 18 or older?', yes: 'Yes', no: 'No' },
   danger: { q: 'Are you in immediate danger, or thinking about harming yourself?', yes: 'Yes', no: 'No' },

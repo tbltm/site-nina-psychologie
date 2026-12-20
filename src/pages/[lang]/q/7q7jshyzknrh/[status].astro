@@ -1,0 +1,37 @@
+---
+// Écrans de fin du formulaire privé : envoyé (sent) ou erreur (error).
+import Immersive from '../../../../layouts/Immersive.astro';
+import options from '../../../../data/qform.json';
+import { qform } from '../../../../i18n/qform';
+import { locales, ui, contact, type Locale } from '../../../../i18n/config';
+
+export function getStaticPaths() {
+  return locales.flatMap((lang) => ['sent', 'error'].map((status) => ({ params: { lang, status } })));
+}
+const lang = Astro.params.lang as Locale;
+const status = Astro.params.status as 'sent' | 'error';
+const t = qform[lang];
+const s = status === 'sent' ? t.sent : t.error;
+---
+<Immersive lang={lang} title={`${s.title} | Nina`}>
+  <main class="done">
+    <p class="brand">Nina</p>
+    <h1>{s.title}</h1>
+    <p class="lead">{s.text}</p>
+    <div class="btns">
+      {status === 'sent'
+        ? <a class="go" href={contact.bookingUrl} rel="noopener">{ui[lang].cta} <span aria-hidden="true">→</span></a>
+        : <a class="go" href={`/${lang}/${options.path}/`}>{t.error.back} <span aria-hidden="true">→</span></a>}
+      <a class="alt" href={contact.telegram} rel="noopener">{ui[lang].telegram}</a>
+    </div>
+  </main>
+  <style>
+    .done { min-height: 100vh; min-height: 100svh; max-width: 44rem; margin: 0 auto; padding: 3rem clamp(1.25rem, 5vw, 2rem); display: flex; flex-direction: column; justify-content: center; }
+    .brand { font-family: var(--serif); font-size: 1.35rem; color: var(--ink); margin: 0 0 3rem; }
+    h1 { font-family: var(--serif); font-weight: 500; color: var(--ink); font-size: clamp(2rem, 5.5vw, 3.2rem); line-height: 1.2; margin: 0 0 1.5rem; }
+    .lead { font-size: 1.15rem; margin: 0 0 2rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+    .go { display: inline-flex; gap: .5rem; padding: .95rem 1.7rem; border-radius: 999px; background: var(--accent-dark); color: #fff; text-decoration: none; font-weight: 500; }
+    .alt { color: var(--accent); font-weight: 500; }
+  </style>
+</Immersive>

@@ -1,5 +1,5 @@
 // Service du site : sert les fichiers statiques (dist/) et reçoit le formulaire de qualification.
-// POST /api/contact → vérifie les réponses → envoie un email à Nina (Cloudflare Email Service) → redirige.
+// POST /api/contact (formulaire privé /<langue>/<options.path>/) → vérifie → envoie un email à Nina → redirige.
 // Rien n'est stocké ni journalisé : les réponses n'existent que dans l'email reçu par Nina.
 //
 // Réglages à faire dans Cloudflare (voir README) :
@@ -96,5 +96,5 @@ function clean(value, max) {
 }
 
 function redirect(url, lang, status) {
-  return Response.redirect(`${url.origin}/${lang}/contact/${status}/`, 303);
+  return Response.redirect(`${url.origin}/${lang}/${options.path}/${status}/`, 303);
 }

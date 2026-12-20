@@ -36,11 +36,13 @@ Les `TODO` dans le code et le contenu : nom, domaine, liens, textes, service de 
 - Hébergé comme site statique sur Cloudflare (Workers, fichiers statiques) : configuration dans `wrangler.jsonc`. Commande de build : `npm run build`, commande de déploiement : `npx wrangler deploy`, dossier de sortie : `dist`. La version de Node est fixée dans `.node-version`.
 - **Préversion** : le site est fermé aux moteurs et aux assistants IA (en-tête `X-Robots-Tag` dans `public/_headers`, balise meta noindex et `robots.txt` « Disallow: / »). Le jour du lancement : passer `preview` à `false` dans `src/i18n/config.ts`, supprimer `public/_headers` et remplacer `SITE` dans `astro.config.mjs` par le vrai domaine.
 
-## Formulaire de qualification (page Contact)
+## Formulaire de qualification (privé)
 
-Le formulaire (`src/components/QualificationForm.astro`) n'utilise aucun JavaScript. Il envoie les réponses à
-`/api/contact`, traité par `worker/index.js`, qui envoie un email à Nina puis redirige vers
-`/<langue>/contact/sent/` (ou `/error/`). Rien n'est stocké.
+Le formulaire est une page plein écran, une question par écran, à une adresse privée : `/<langue>/q/7q7jshyzknrh/`
+(définie par `path` dans `src/data/qform.json`). Il n'est en lien nulle part sur le site, n'est pas dans le sitemap
+et n'est jamais indexé : Nina envoie le lien par email. Pour changer l'adresse, renommer le dossier
+`src/pages/[lang]/q/7q7jshyzknrh/` et la valeur `path`. Les réponses partent vers `/api/contact` (`worker/index.js`),
+qui envoie un email à Nina puis affiche l'écran de fin. Rien n'est stocké.
 
 Pour activer l'envoi (une fois le nom de domaine sur Cloudflare) :
 1. Cloudflare > Email Service : ajouter le domaine du site (onboarding du domaine d'envoi).

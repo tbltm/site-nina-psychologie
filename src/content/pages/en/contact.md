@@ -14,7 +14,7 @@ If you are in danger or thinking of hurting yourself, please don’t wait: call 
 
 ## Let’s get in touch
 
-A few short questions help me understand what brings you here and check that I am the right person for you. It takes less than two minutes, and you don’t need to describe your situation in detail.
+Book a first session in a few clicks. You will then receive a short questionnaire by email: it helps me understand what brings you here and check that I am the right person for you. It takes about two minutes.
 
 Prefer to talk first? Message me on Telegram.
 

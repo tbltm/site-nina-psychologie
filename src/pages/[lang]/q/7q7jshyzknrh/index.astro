@@ -1,0 +1,228 @@
+---
+// Formulaire de qualification immersif (une question par écran). Adresse privée : envoyée par Nina par email,
+// jamais en lien sur le site, jamais indexée. Sans JavaScript, toutes les questions s'affichent à la suite.
+import Immersive from '../../../../layouts/Immersive.astro';
+import options from '../../../../data/qform.json';
+import { crisisLines } from '../../../../data/crisis-lines';
+import { qform } from '../../../../i18n/qform';
+import { locales, type Locale } from '../../../../i18n/config';
+
+export function getStaticPaths() { return locales.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Locale;
+const t = qform[lang];
+const letters = 'ABCDEFGH';
+const choice = (name: string, entries: [string, string][], type = 'radio', ids = false) =>
+  entries.map(([value, label], i) => ({ name, value, label, type, key: letters[i], id: ids ? `${name}-${value}` : undefined }));
+const groups = {
+  age: choice('age', [['yes', t.age.yes], ['no', t.age.no]], 'radio', true),
+  danger: choice('danger', [['no', t.danger.no], ['yes', t.danger.yes]], 'radio', true),
+  topic: choice('topic', Object.keys(options.topic).map((k) => [k, t.topicLabels[k as keyof typeof t.topicLabels]]), 'radio', true),
+  duration: choice('duration', Object.keys(options.duration).map((k) => [k, t.duration[k as 'recent']])),
+  help: choice('help', Object.keys(options.help).map((k) => [k, t.help[k as 'talk']]), 'checkbox'),
+  before: choice('before', Object.keys(options.before).map((k) => [k, t.before[k as 'yes']])),
+  language: choice('language', Object.keys(options.language).map((k) => [k, t.language[k as 'uk']])),
+};
+---
+<Immersive lang={lang} title={`${t.intro.title} | Nina`}>
+  <header class="top">
+    <button type="button" class="back" data-back aria-label={t.back}>←</button>
+    <span class="brand">Nina</span>
+    <span class="count" aria-live="polite"></span>
+    <div class="bar" aria-hidden="true"><span></span></div>
+  </header>
+
+  <form class="imm" method="post" action="/api/contact" accept-charset="utf-8" novalidate>
+    <input type="hidden" name="lang" value={lang} />
+    <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+    <section class="scr" data-k="intro">
+      <h1 tabindex="-1">{t.intro.title}</h1>
+      <p class="lead">{t.intro.text}</p>
+      <button type="button" class="go" data-next>{t.intro.start} <span aria-hidden="true">→</span></button>
+    </section>
+
+    {([['age', t.age.q], ['danger', t.danger.q], ['topic', t.topic.q], ['duration', t.duration.q], ['help', t.help.q], ['before', t.before.q], ['language', t.language.q]] as const).map(([k, q]) => (
+      <section class="scr" data-k={k} data-auto={k !== 'help' ? '' : undefined}>
+        <h2 tabindex="-1" id={`q-${k}`}>{q}</h2>
+        {k === 'help' && <p class="hint">{t.help.hint}</p>}
+        <div class="opts" role={k === 'help' ? 'group' : 'radiogroup'} aria-labelledby={`q-${k}`}>
+          {groups[k].map((o) => (
+            <label class="opt"><input type={o.type} name={o.name} value={o.value} id={o.id} /><span class="key" aria-hidden="true">{o.key}</span><span class="txt">{o.label}</span></label>
+          ))}
+        </div>
+        {k === 'topic' && <p class="note msg-other">{t.other}</p>}
+        <button type="button" class:list={['go', { 'go-other': k === 'topic', 'go-help': k === 'help' }]} data-next>{t.next} <span aria-hidden="true">→</span></button>
+      </section>
+    ))}
+
+    <section class="scr" data-k="country">
+      <h2 tabindex="-1"><label for="f-country">{t.country.q}</label></h2>
+      <select id="f-country" name="country" required>
+        <option value="" disabled selected>{t.country.placeholder}</option>
+        {Object.entries(options.country).map(([code, name]) => <option value={code}>{name}</option>)}
+      </select>
+      <button type="button" class="go" data-next>{t.next} <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section class="scr" data-k="you">
+      <h2 tabindex="-1">{t.steps[2]}</h2>
+      <label class="fl" for="f-name">{t.name.q}</label>
+      <input id="f-name" name="name" type="text" maxlength="60" autocomplete="given-name" required />
+      <label class="fl" for="f-contact">{t.contact.q}</label>
+      <input id="f-contact" name="contact" type="text" maxlength="120" autocomplete="email" placeholder={t.contact.hint} required />
+      <button type="button" class="go" data-next>{t.next} <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section class="scr" data-k="consent">
+      <h2 tabindex="-1">{t.privacy}</h2>
+      <label class="consent"><input type="checkbox" name="consent" value="yes" required /><span>{t.consent}</span></label>
+      <button type="submit" class="go">{t.send} <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section class="scr end" data-k="minor">
+      <h2 tabindex="-1">{t.minor.title}</h2>
+      <p class="lead">{t.minor.text}</p>
+    </section>
+
+    <section class="scr end" data-k="crisis" role="alert">
+      <h2 tabindex="-1">{t.crisis.title}</h2>
+      <p class="lead">{t.crisis.text}</p>
+      <p class="big">112 <span>Europe & Ukraine</span> 911 <span>USA & Canada</span></p>
+      <ul class="lines">
+        {crisisLines.map((c) => <li><strong>{c.country}</strong> <em>{t.crisis.emergency} {c.emergency}</em><br />{c.lines}</li>)}
+      </ul>
+      <p>{t.crisis.other} <a href="https://findahelpline.com" rel="noopener">findahelpline.com</a>.</p>
+    </section>
+  </form>
+
+  <style>
+    .top { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; gap: 1rem; padding: 1rem clamp(1.25rem, 4vw, 2.5rem); background: rgba(246, 241, 233, .92); backdrop-filter: blur(8px); }
+    .brand { font-family: var(--serif); font-size: 1.35rem; color: var(--ink); }
+    .count { margin-left: auto; font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .back { width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 1.1rem; cursor: pointer; visibility: hidden; }
+    .back.on { visibility: visible; }
+    .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(63, 84, 68, .12); }
+    .bar span { display: block; height: 100%; width: 0; background: var(--punch); transition: width .5s cubic-bezier(.4, 0, .2, 1); }
+    .imm { max-width: 44rem; margin: 0 auto; padding: 7rem clamp(1.25rem, 5vw, 2rem) 4rem; }
+    .scr { min-height: calc(100vh - 11rem); min-height: calc(100svh - 11rem); display: flex; flex-direction: column; justify-content: center; padding: 2rem 0; }
+    h1, h2 { font-family: var(--serif); font-weight: 500; color: var(--ink); line-height: 1.2; letter-spacing: -.01em; margin: 0 0 1.75rem; outline: none; }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+    h2 { font-size: clamp(1.7rem, 4.4vw, 2.6rem); }
+    h2 label { cursor: default; }
+    .lead { font-size: 1.15rem; max-width: 36rem; margin: 0 0 2rem; }
+    .hint { margin: -1rem 0 1.5rem; color: var(--muted); }
+    .opts { display: grid; gap: .7rem; max-width: 34rem; }
+    .opt { position: relative; display: flex; align-items: center; gap: .9rem; padding: .95rem 1.1rem; background: #fff; border: 1px solid var(--line); border-radius: 16px; cursor: pointer; color: var(--ink); font-size: 1.05rem; transition: border-color .15s, background-color .15s, color .15s, transform .15s; }
+    .opt:hover { border-color: var(--accent); transform: translateX(3px); }
+    .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .key { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 8px; border: 1px solid var(--line); font-size: .8rem; font-weight: 500; color: var(--muted); flex: none; }
+    .opt:has(input:checked) { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+    .opt:has(input:checked) .key { background: var(--punch); border-color: var(--punch); color: var(--ink); }
+    .opt:has(input:focus-visible) { outline: 2px solid var(--punch-dark); outline-offset: 2px; }
+    .go { align-self: flex-start; margin-top: 2rem; display: inline-flex; gap: .5rem; align-items: center; padding: .95rem 1.7rem; border: 0; border-radius: 999px; background: var(--accent-dark); color: #fff; font: 500 1.05rem var(--sans); cursor: pointer; transition: background-color .15s, opacity .15s; }
+    .go:hover { background: var(--accent); }
+    .go:disabled { opacity: .35; cursor: default; }
+    .go:focus-visible { outline: 2px solid var(--punch-dark); outline-offset: 3px; }
+    select, input[type=text] { width: 100%; max-width: 30rem; font: inherit; font-size: 1.1rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); }
+    select:focus-visible, input[type=text]:focus-visible { outline: 2px solid var(--punch-dark); outline-offset: 1px; }
+    .fl { display: block; margin: 0 0 .5rem; font-weight: 500; color: var(--ink); }
+    .fl ~ .fl { margin-top: 1.4rem; }
+    .consent { display: flex; gap: .8rem; align-items: flex-start; max-width: 34rem; font-size: 1.02rem; cursor: pointer; }
+    .consent input { margin-top: .3rem; width: 1.2rem; height: 1.2rem; accent-color: var(--accent-dark); flex: none; }
+    .note { display: none; max-width: 34rem; margin: 1.25rem 0 0; padding: .9rem 1.1rem; border-left: 3px solid var(--punch); background: #fff; border-radius: 0 12px 12px 0; font-size: .97rem; }
+    .scr:has(#topic-other:checked) .msg-other { display: block; }
+    .big { font-family: var(--serif); font-size: 2.2rem; color: var(--ink); margin: .5rem 0 1.5rem; }
+    .big span { font-family: var(--sans); font-size: .9rem; color: var(--muted); margin: 0 1.2rem 0 .3rem; }
+    .lines { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: .6rem 1.5rem; font-size: .93rem; }
+    @media (min-width: 720px) { .lines { grid-template-columns: 1fr 1fr; } }
+    .lines strong { color: var(--ink); }
+    .lines em { font-style: normal; color: var(--muted); font-size: .85rem; margin-left: .3rem; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    /* Avec JavaScript : un seul écran à la fois, en fondu */
+    :global(html.js) .scr { display: none; }
+    :global(html.js) .scr.on { display: flex; animation: rise .45s cubic-bezier(.2, .7, .2, 1) both; }
+    /* Questions à choix unique : passage automatique à la suivante, pas de bouton */
+    :global(html.js) .scr[data-auto] .go, :global(html.js) .go-help { display: none; }
+    :global(html.js) .scr:has(#topic-other:checked) .go-other, :global(html.js) .scr:has(input[name=help]:checked) .go-help { display: inline-flex; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { @keyframes rise { from { opacity: 0; } to { opacity: 1; } } }
+
+    /* Sans JavaScript : tout à la suite, messages selon les réponses */
+    :global(html:not(.js)) .top { display: none; }
+    :global(html:not(.js)) .scr { min-height: 0; }
+    :global(html:not(.js)) .scr[data-k=intro] .go, :global(html:not(.js)) .scr [data-next] { display: none; }
+    :global(html:not(.js)) .end { display: none; }
+    :global(html:not(.js)) .imm:has(#age-no:checked) .end[data-k=minor], :global(html:not(.js)) .imm:has(#danger-yes:checked) .end[data-k=crisis] { display: flex; }
+  </style>
+
+  <script is:inline define:vars={{ stepOf: t.stepOf }}>
+    const form = document.querySelector('.imm');
+    const screens = [...form.querySelectorAll('.scr')];
+    const flow = screens.filter((s) => !s.classList.contains('end')).map((s) => s.dataset.k);
+    const byKey = (k) => screens.find((s) => s.dataset.k === k);
+    const bar = document.querySelector('.bar span');
+    const count = document.querySelector('.count');
+    const back = document.querySelector('[data-back]');
+    const history = [];
+    let current = 'intro';
+
+    function show(k, push = true) {
+      if (push && current) history.push(current);
+      byKey(current)?.classList.remove('on');
+      current = k;
+      const s = byKey(k);
+      s.classList.add('on');
+      const i = flow.indexOf(k);
+      const total = flow.length - 1;
+      bar.style.width = i < 0 ? '100%' : `${(i / total) * 100}%`;
+      count.textContent = i > 0 ? `${i} ${stepOf} ${total}` : '';
+      back.classList.toggle('on', history.length > 0);
+      window.scrollTo(0, 0);
+      s.querySelector('h1, h2')?.focus({ preventScroll: true });
+    }
+    function answered(s) {
+      const fields = [...s.querySelectorAll('input:not([type=hidden]), select')];
+      const radios = fields.filter((f) => f.type === 'radio' || f.type === 'checkbox');
+      if (s.dataset.k === 'help') return true;
+      if (radios.length && !radios.some((f) => f.checked)) return false;
+      return fields.filter((f) => f.required).every((f) => f.type === 'checkbox' ? f.checked : f.value.trim());
+    }
+    function next() {
+      const s = byKey(current);
+      if (!answered(s)) { s.querySelector('input, select')?.focus(); return; }
+      const v = (n) => form.elements[n]?.value;
+      if (current === 'age' && v('age') === 'no') return show('minor');
+      if (current === 'danger' && v('danger') === 'yes') return show('crisis');
+      show(flow[flow.indexOf(current) + 1]);
+    }
+
+    form.addEventListener('click', (e) => { if (e.target.closest('[data-next]')) next(); });
+    back.addEventListener('click', () => { if (history.length) show(history.pop(), false); });
+    form.addEventListener('change', (e) => {
+      const s = e.target.closest('.scr');
+      if (e.target.name === 'help') {
+        const checked = [...form.querySelectorAll('input[name=help]:checked')];
+        if (checked.length > 2) e.target.checked = false;
+        return;
+      }
+      if (s.hasAttribute('data-auto') && e.target.type === 'radio' && !(e.target.name === 'topic' && e.target.value === 'other')) {
+        setTimeout(next, 260);
+      }
+    });
+    form.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.target.matches('input[type=text], select')) { e.preventDefault(); next(); }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input[type=text], select')) return;
+      const s = byKey(current);
+      const key = e.key.toUpperCase();
+      const opt = [...s.querySelectorAll('.opt')].find((o) => o.querySelector('.key')?.textContent === key);
+      if (opt) { e.preventDefault(); opt.querySelector('input').click(); }
+    });
+    form.addEventListener('submit', (e) => {
+      if (!answered(byKey('consent'))) { e.preventDefault(); form.elements.consent.focus(); }
+    });
+    show('intro', false);
+  </script>
+</Immersive>

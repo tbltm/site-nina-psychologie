@@ -17,7 +17,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // La racine « / » n'est qu'une redirection : on ne la déclare pas.
-      filter: (page) => page !== `${SITE}/` && !/\/contact\/(sent|error)\/$/.test(page),
+      filter: (page) => page !== `${SITE}/` && !/\/q\//.test(page),
       i18n: {
         defaultLocale: 'uk',
         locales: { uk: 'uk', ru: 'ru', en: 'en' },
