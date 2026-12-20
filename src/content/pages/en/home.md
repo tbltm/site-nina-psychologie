@@ -16,7 +16,7 @@ home:
   reassurance:
     - { text: "50-minute video sessions", icon: "headset" }
     - { text: "In Ukrainian or Russian", icon: "languages" }
-    - "Confidential, wherever you live"
+    - { text: "Confidential, wherever you live", icon: "globe-lock" }
   topicsTitle: "What I can help with"
   topicsIntro: "Common situations, explained simply."
   topicsLink: "Learn more"
