@@ -142,7 +142,7 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .has-sub:hover .chev, .has-sub:focus-within .chev { transform: rotate(180deg); }
       .sub a { white-space: nowrap; display: flex; align-items: center; gap: .75rem; padding: .65rem .75rem; border-radius: 12px; text-decoration: none; color: var(--ink); font-size: .92rem; }
       .sub a:hover, .sub a:focus-visible { background: var(--sand); }
-      .sub .icon { width: 20px; height: 20px; color: var(--accent); flex: none; }
+      .sub .icon { width: 22px; height: 18px; color: var(--accent); flex: none; }
       .sep { width: 1px; height: 1.6rem; background: var(--line); }
       .langs { display: flex; gap: 2px; list-style: none; margin: 0; padding: 3px; background: #fff; border: 1px solid var(--line); border-radius: 999px; }
       .langs a { display: block; padding: .3rem .7rem; border-radius: 999px; text-decoration: none; color: var(--text); font-size: .78rem; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; }
@@ -293,7 +293,7 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .reassure li::before { background: rgba(239, 139, 92, .18); color: #b9532a; }
       .reassure li.has-icon::before { content: none; }
       .reassure .ri { display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: rgba(239, 139, 92, .18); color: #b9532a; }
-      .reassure .ri .icon { width: 14px; height: 14px; }
+      .reassure .ri .icon { width: auto; height: 13px; }
       .cols .num { color: var(--punch); }
       .note { border-left-color: var(--punch); }
       /* Citations qui défilent : empilées au même endroit (hauteur = la plus longue), fondu en CSS. */
