@@ -24,7 +24,8 @@ const pages = defineCollection({
         quoteEyebrow: z.string().optional(),
         quotes: z.array(z.string()).min(1), // défilent l'une après l'autre (6 s chacune)
         quoteNote: z.string(),
-        reassurance: z.array(z.string()).max(3),
+        // Chaque élément : un texte (coche) ou { text, icon } pour une icône
+        reassurance: z.array(z.union([z.string(), z.object({ text: z.string(), icon: z.string() })])).max(3),
         topicsTitle: z.string(),
         topicsIntro: z.string().optional(),
         topicsLink: z.string(), // ex. « Learn more »

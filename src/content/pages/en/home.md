@@ -14,7 +14,7 @@ home:
     - "“I don’t know what I really want anymore.”"
   quoteNote: "You are not the only one. Many people feel this way, and it can change."
   reassurance:
-    - "50-minute video sessions"
+    - { text: "50-minute video sessions", icon: "headset" }
     - "In Ukrainian or Russian"
     - "Confidential, wherever you live"
   topicsTitle: "What I can help with"

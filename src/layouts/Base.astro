@@ -291,6 +291,9 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .langs a[aria-current] { background: var(--accent-dark); color: #fff; }
       .tcards .icon, .sub .icon { color: var(--punch-dark); }
       .reassure li::before { background: rgba(239, 139, 92, .18); color: #b9532a; }
+      .reassure li.has-icon::before { content: none; }
+      .reassure .ri { display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: rgba(239, 139, 92, .18); color: #b9532a; }
+      .reassure .ri .icon { width: 14px; height: 14px; }
       .cols .num { color: var(--punch); }
       .note { border-left-color: var(--punch); }
       /* Citations qui défilent : empilées au même endroit (hauteur = la plus longue), fondu en CSS. */

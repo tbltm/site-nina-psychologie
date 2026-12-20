@@ -55,7 +55,7 @@ const f = ui[lang].form;
           <a class="btn alt" href={contact.telegram} rel="noopener">{t.telegram}</a>
         </div>
         {home.reassurance.length > 0 && (
-          <ul class="reassure">{home.reassurance.map((r) => <li>{r}</li>)}</ul>
+          <ul class="reassure">{home.reassurance.map((r) => typeof r === 'string' ? <li>{r}</li> : <li class="has-icon"><span class="ri"><Icon name={r.icon} size={14} strokeWidth={2} /></span>{r.text}</li>)}</ul>
         )}
       </div></section>
       <section class="qfull">
