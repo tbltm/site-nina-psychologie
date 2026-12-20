@@ -18,7 +18,7 @@ home:
     - { id: "emigration", title: "TODO", text: "TODO", icon: "tickets" }
     - { id: "midlife", title: "TODO", text: "TODO", icon: "hourglass" }
     - { id: "stuck", title: "TODO", text: "TODO", icon: "knot" }
-    - { id: "confidence", title: "TODO", text: "TODO", icon: "sprout" }
+    - { id: "confidence", title: "TODO", text: "TODO", icon: "brain" }
   stepsEyebrow: "TODO"
   stepsTitle: "TODO"
   stepsIntro: "TODO"
