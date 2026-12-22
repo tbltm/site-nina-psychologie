@@ -53,7 +53,7 @@ const checked = d.checkedOn.toLocaleDateString(lang, { day: 'numeric', month: 'l
     <figure class="banner">
       <img src={`/images/pays/${d.banner.image}-1920.webp`} srcset={`/images/pays/${d.banner.image}-960.webp 960w, /images/pays/${d.banner.image}-1920.webp 1920w`}
         sizes="100vw" width="1920" height="480" alt={d.banner.alt} decoding="async" fetchpriority="high" />
-      <figcaption><a href={d.banner.authorUrl} rel="noopener">© {d.banner.author}</a>, <a href={d.banner.licenseUrl} rel="noopener license">{d.banner.license}</a></figcaption>
+      <figcaption><a href={d.banner.authorUrl} rel="noopener">{d.banner.license === 'Public domain' ? '' : '© '}{d.banner.author}</a>, <a href={d.banner.licenseUrl} rel="noopener license">{d.banner.license}</a></figcaption>
     </figure>
   )}
   <div class="wrap prose country">
@@ -92,7 +92,7 @@ const checked = d.checkedOn.toLocaleDateString(lang, { day: 'numeric', month: 'l
         <ul>{others.map((c) => <li><Flag code={c.data.flag} size={20} /> <a href={countryUrl(lang, c)}>{c.data.name}</a></li>)}</ul>
       </>)}
 
-      <p class="trust">{u.checked}: {checked}. {u.sources}: {d.sources.map((s, i) => <>{i > 0 && ', '}<a href={s.url} rel="noopener">{s.label}</a></>)}.</p>
+      <p class="trust">{u.checked}: {checked.replace(/\.$/, "")}. {u.sources}: {d.sources.map((s, i) => <>{i > 0 && ', '}<a href={s.url} rel="noopener">{s.label}</a></>)}.</p>
     </div>
   </div>
 </Base>
