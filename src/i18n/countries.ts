@@ -14,6 +14,7 @@ export const countryUi = {
   uk: {
     hubSlug: 'za-kordonom',
     hubLabel: 'Українцям за кордоном',
+    allCountries: 'Усі країни',
     crumbs: 'Ви тут',
     factsTitle: 'Коротко',
     themesLink: 'Про тугу за домом, сумніви та життя між двома країнами',
@@ -34,6 +35,7 @@ export const countryUi = {
   ru: {
     hubSlug: 'za-rubezhom',
     hubLabel: 'Украинцам за рубежом',
+    allCountries: 'Все страны',
     crumbs: 'Вы здесь',
     factsTitle: 'Коротко',
     themesLink: 'О тоске по дому, сомнениях и жизни между двумя странами',
@@ -69,6 +71,24 @@ export async function visibleCountries(lang?: CountryLocale): Promise<Country[]>
     seen.set(k, c.id);
   }
   return all.sort((a, b) => a.data.order - b.data.order);
+}
+
+/** Liens du pied de page vers toutes les pages pays. En anglais, où elles n'existent pas, on renvoie vers l'ukrainien. */
+export async function footerCountries(lang: Locale) {
+  const target: CountryLocale = isCountryLocale(lang) ? lang : 'uk';
+  const names = new Intl.DisplayNames([lang], { type: 'region' });
+  const links = (await visibleCountries(target)).map((c) => ({
+    flag: c.data.flag,
+    href: countryUrl(target, c),
+    name: isCountryLocale(lang) ? c.data.name : names.of(c.data.flag)!,
+  }));
+  return {
+    links,
+    target,
+    hub: (await visibleHub(target)) ? hubUrl(target) : undefined,
+    title: isCountryLocale(lang) ? countryUi[lang].hubLabel : 'For Ukrainians abroad (in Ukrainian)',
+    all: isCountryLocale(lang) ? countryUi[lang].allCountries : 'All countries',
+  };
 }
 
 export async function visibleHub(lang: Locale) {

@@ -10,9 +10,10 @@ import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/cyrillic-500.css';
 import SocialIcon from '../components/SocialIcon.astro';
 import Icon from '../components/Icon.astro';
+import Flag from '../components/Flag.astro';
 import { getEntry } from 'astro:content';
 import { preview, locales, hreflang, ogLocale, ui, pages, pageUrl, contact, defaultLocale, type Locale, type PageKey } from '../i18n/config';
-import { countryUi, hubUrl, isCountryLocale, visibleHub } from '../i18n/countries';
+import { footerCountries } from '../i18n/countries';
 
 interface Props {
   lang: Locale;
@@ -37,7 +38,7 @@ const alternates: Partial<Record<Locale, string>> =
   Astro.props.alternates ?? Object.fromEntries(locales.map((l) => [l, pageUrl(l, page ?? '')]));
 const altLocales = locales.filter((l) => alternates[l]);
 const ctaBand = cta ?? t.ctaBand;
-const hub = await visibleHub(lang);
+const abroad = await footerCountries(lang);
 
 // Données structurées schema.org (JSON-LD), lues par Google, Bing et les assistants.
 const personId = abs('/#person');
@@ -216,6 +217,11 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .social { display: flex !important; gap: .6rem !important; }
       .social a { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 12px; border: 1px solid rgba(255,255,255,.22); color: var(--footer-text); }
       .social a:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.45); }
+      .foot-abroad { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,.14); }
+      .foot-abroad ul { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .9rem 1.5rem; }
+      .foot-abroad a { display: inline-flex; align-items: center; gap: .6rem; }
+      .foot-abroad .flag { flex: none; border-radius: 3px; }
+      .foot-abroad .foot-all { display: inline; text-decoration: underline !important; text-underline-offset: .25em; }
       .foot-bottom { margin: 3.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.14); font-size: .85rem; color: #9fb0a2; }
       /* Inspirations : cercles concentriques (candicebaralon.fr), bande de réassurance et bandes foncées (mixt.care). */
       .eyebrow::before { content: ''; display: inline-block; width: .45rem; height: .45rem; border-radius: 50%; background: #c08a5b; margin-right: .6rem; vertical-align: middle; }
@@ -411,7 +417,7 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
         </div>
         <nav aria-label={t.footer.site}>
           <p class="foot-title">{t.footer.site}</p>
-          <ul>{(['about', 'services', 'pricing'] as const).map((p) => <li><a href={pageUrl(lang, p)}>{t.nav[p]}</a></li>)}{hub && isCountryLocale(lang) && <li><a href={hubUrl(lang)}>{countryUi[lang].hubLabel}</a></li>}</ul>
+          <ul>{(['about', 'services', 'pricing'] as const).map((p) => <li><a href={pageUrl(lang, p)}>{t.nav[p]}</a></li>)}</ul>
         </nav>
         <div>
           <p class="foot-title">{t.footer.contact}</p>
@@ -426,6 +432,17 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
           <ul><li><a href={pageUrl(lang, 'legal')}>{t.nav.legal}</a></li></ul>
         </div>
       </div>
+      {(abroad.links.length > 0 || abroad.hub) && (
+        <nav class="wrap" aria-labelledby="foot-abroad">
+          <div class="foot-abroad">
+            <p class="foot-title" id="foot-abroad">{abroad.title}</p>
+            <ul>
+              {abroad.links.map((c) => <li><a href={c.href} hreflang={abroad.target}><Flag code={c.flag} size={22} />{c.name}</a></li>)}
+              {abroad.hub && <li><a class="foot-all" href={abroad.hub} hreflang={abroad.target}>{abroad.all} <span aria-hidden="true">→</span></a></li>}
+            </ul>
+          </div>
+        </nav>
+      )}
       <div class="wrap"><p class="foot-bottom">© {new Date().getFullYear()} Nina TODO. {t.footer.rights}</p></div>
     </footer>
   </body>
