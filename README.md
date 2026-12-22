@@ -20,6 +20,18 @@ npm run build    # génère le site dans dist/
 | Nom de domaine | `SITE` dans `astro.config.mjs` |
 | En-tête SEO, données structurées, mise en page | `src/layouts/Base.astro` |
 
+## Pages par pays
+
+Une page par pays d'accueil, en ukrainien et en russe seulement, sous une page d'ensemble : `/uk/za-kordonom/nimechchyna/`, `/ru/za-rubezhom/germaniya/`.
+
+Ajouter un pays :
+1. Créer `src/content/countries/uk/<pays>.md` et `src/content/countries/ru/<pays>.md` (même nom de fichier, c'est ce qui relie les deux langues). `germany.md` montre la structure, mais ne pas recopier son texte.
+2. Choisir une `primaryQuery` qu'aucune autre page ne vise (le build échoue en cas de doublon) et vérifier que le pays existe dans `src/data/crisis-lines.ts`.
+3. Lancer `npm run check:countries` : chaque page doit avoir au moins 700 mots et 70 % de texte introuvable sur les autres pages pays et la page d'ensemble.
+4. Après relecture par Nina, passer `ready` à `true`. Les brouillons (`ready: false`) sont visibles sur la préversion et disparaissent au lancement. La page d'ensemble a le même réglage, dans `src/content/country-hub/`.
+
+Les thèmes communs à toutes les émigrations (mal du pays, rester ou rentrer…) vivent sur la page d'ensemble, pas sur les pages pays. Les faits sont datés par `checkedOn` : les revérifier deux fois par an.
+
 ## SEO et GEO déjà en place
 
 - Une URL par langue (`/uk/`, `/ru/`, `/en/`), balises `hreflang` croisées + `x-default`, `canonical`.

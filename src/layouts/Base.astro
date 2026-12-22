@@ -12,20 +12,32 @@ import SocialIcon from '../components/SocialIcon.astro';
 import Icon from '../components/Icon.astro';
 import { getEntry } from 'astro:content';
 import { preview, locales, hreflang, ogLocale, ui, pages, pageUrl, contact, defaultLocale, type Locale, type PageKey } from '../i18n/config';
+import { countryUi, hubUrl, isCountryLocale, visibleHub } from '../i18n/countries';
 
 interface Props {
   lang: Locale;
-  page: PageKey;
+  page?: PageKey; // absent pour les pages hors menu (pages pays), qui donnent alors path et alternates
   title: string;
   description: string;
   faq?: { q: string; a: string }[];
+  path?: string;
+  alternates?: Partial<Record<Locale, string>>; // versions existantes de la page, par langue
+  crumbs?: { name: string; path: string }[]; // fil d'Ariane après l'accueil
+  areaServed?: string;
+  cta?: { title: string; sub: string; note: string };
   noindex?: boolean; // pages techniques (confirmation du formulaire) : jamais indexées
 }
-const { lang, page, title, description, faq, noindex } = Astro.props;
+const { lang, page, title, description, faq, noindex, crumbs, areaServed, cta } = Astro.props;
 const t = ui[lang];
 const site = Astro.site!;
 const abs = (path: string) => new URL(path, site).href;
-const canonical = abs(pageUrl(lang, page));
+const path = Astro.props.path ?? pageUrl(lang, page ?? '');
+const canonical = abs(path);
+const alternates: Partial<Record<Locale, string>> =
+  Astro.props.alternates ?? Object.fromEntries(locales.map((l) => [l, pageUrl(l, page ?? '')]));
+const altLocales = locales.filter((l) => alternates[l]);
+const ctaBand = cta ?? t.ctaBand;
+const hub = await visibleHub(lang);
 
 // Données structurées schema.org (JSON-LD), lues par Google, Bing et les assistants.
 const personId = abs('/#person');
@@ -45,7 +57,7 @@ const graph: Record<string, unknown>[] = [
     name: 'TODO',
     provider: { '@id': personId },
     availableLanguage: ['uk', 'ru', 'en'],
-    areaServed: 'Worldwide',
+    areaServed: areaServed ?? 'Worldwide',
     url: abs(pageUrl(lang, '')),
   },
   {
@@ -58,13 +70,13 @@ const graph: Record<string, unknown>[] = [
     about: { '@id': personId },
   },
 ];
-if (page !== '') {
+const trail = crumbs ?? (page ? [{ name: t.nav[page], path }] : []);
+if (trail.length) {
   graph.push({
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: t.nav[''], item: abs(pageUrl(lang, '')) },
-      { '@type': 'ListItem', position: 2, name: t.nav[page], item: canonical },
-    ],
+    itemListElement: [{ name: t.nav[''], path: pageUrl(lang, '') }, ...trail].map((c, i) => ({
+      '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path),
+    })),
   });
 }
 if (faq?.length) {
@@ -88,14 +100,14 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
     <meta name="description" content={description} />
     {(preview || noindex) && <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />}
     <link rel="canonical" href={canonical} />
-    {locales.map((l) => <link rel="alternate" hreflang={hreflang[l]} href={abs(pageUrl(l, page))} />)}
-    <link rel="alternate" hreflang="x-default" href={abs(pageUrl(defaultLocale, page))} />
+    {altLocales.map((l) => <link rel="alternate" hreflang={hreflang[l]} href={abs(alternates[l]!)} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(alternates[defaultLocale] ?? path)} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={ogLocale[lang]} />
-    {locales.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
+    {altLocales.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -362,7 +374,7 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
           <span class="sep" aria-hidden="true"></span>
           <ul class="langs" aria-label={t.languages}>
             {locales.map((l) => (
-              <li><a href={pageUrl(l, page)} hreflang={hreflang[l]} lang={l} aria-current={l === lang ? 'true' : undefined}>{l}</a></li>
+              <li><a href={alternates[l] ?? pageUrl(l, '')} hreflang={hreflang[l]} lang={l} aria-current={l === lang ? 'true' : undefined}>{l}</a></li>
             ))}
           </ul>
           <span class="sep hide-m" aria-hidden="true"></span>
@@ -375,13 +387,13 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       {!isHome && page !== 'contact' && (
         <section class="ctaband">
           <div class="wrap">
-            <h2 set:html={t.ctaBand.title} />
-            <p class="ctaband-sub">{t.ctaBand.sub}</p>
+            <h2 set:html={ctaBand.title} />
+            <p class="ctaband-sub">{ctaBand.sub}</p>
             <div class="btns">
               <a class="btn" href={contact.bookingUrl} rel="noopener">{t.cta} <span aria-hidden="true">→</span></a>
               <a class="btn alt" href={contact.telegram} rel="noopener">{t.telegram}</a>
             </div>
-            <p class="ctaband-note">{t.ctaBand.note}</p>
+            <p class="ctaband-note">{ctaBand.note}</p>
           </div>
         </section>
       )}
@@ -399,7 +411,7 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
         </div>
         <nav aria-label={t.footer.site}>
           <p class="foot-title">{t.footer.site}</p>
-          <ul>{(['about', 'services', 'pricing'] as const).map((p) => <li><a href={pageUrl(lang, p)}>{t.nav[p]}</a></li>)}</ul>
+          <ul>{(['about', 'services', 'pricing'] as const).map((p) => <li><a href={pageUrl(lang, p)}>{t.nav[p]}</a></li>)}{hub && isCountryLocale(lang) && <li><a href={hubUrl(lang)}>{countryUi[lang].hubLabel}</a></li>}</ul>
         </nav>
         <div>
           <p class="foot-title">{t.footer.contact}</p>
