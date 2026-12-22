@@ -1,6 +1,6 @@
 ---
 ready: false
-order: 7
+order: 6
 urlSlug: romania
 crisisCountry: Romania
 flag: RO

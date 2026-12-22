@@ -1,6 +1,6 @@
 ---
 ready: false
-order: 6
+order: 5
 urlSlug: velikobritaniya
 crisisCountry: United Kingdom
 flag: GB

@@ -1,6 +1,6 @@
 ---
 ready: false
-order: 4
+order: 7
 urlSlug: frantsiia
 crisisCountry: France
 flag: FR
