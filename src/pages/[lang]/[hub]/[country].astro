@@ -1,6 +1,7 @@
 ---
 // Page pays : /uk/za-kordonom/<pays>/. Contenu : src/content/countries/<langue>/<pays>.md
 import Base from '../../../layouts/Base.astro';
+import Flag from '../../../components/Flag.astro';
 import { crisisLines } from '../../../data/crisis-lines';
 import { contact, pageUrl, ui, type Locale } from '../../../i18n/config';
 import { countryKey, countryLocales, countryUi, countryUrl, hubUrl, visibleCountries, visibleHub, type Country, type CountryLocale } from '../../../i18n/countries';
@@ -40,6 +41,7 @@ const checked = d.checkedOn.toLocaleDateString(lang, { day: 'numeric', month: 'l
       {hub && <><a href={hubUrl(lang)}>{u.hubLabel}</a> <span aria-hidden="true">/</span></>}
       <span aria-current="page">{d.name}</span>
     </nav>
+    <Flag code={d.flag} size={56} />
     <h1>{d.heading}</h1>
     <p class="lead">{d.intro}</p>
     <div class="btns">
@@ -47,6 +49,13 @@ const checked = d.checkedOn.toLocaleDateString(lang, { day: 'numeric', month: 'l
       <a class="btn alt" href={contact.telegram} rel="noopener">{t.telegram}</a>
     </div>
   </div></section>
+  {d.banner && (
+    <figure class="banner">
+      <img src={`/images/pays/${d.banner.image}-1920.webp`} srcset={`/images/pays/${d.banner.image}-960.webp 960w, /images/pays/${d.banner.image}-1920.webp 1920w`}
+        sizes="100vw" width="1920" height="480" alt={d.banner.alt} decoding="async" fetchpriority="high" />
+      <figcaption><a href={d.banner.authorUrl} rel="noopener">© {d.banner.author}</a>, <a href={d.banner.licenseUrl} rel="noopener license">{d.banner.license}</a></figcaption>
+    </figure>
+  )}
   <div class="wrap prose country">
     <div class="narrow">
       <h2>{u.factsTitle}</h2>
@@ -80,7 +89,7 @@ const checked = d.checkedOn.toLocaleDateString(lang, { day: 'numeric', month: 'l
 
       {others.length > 0 && (<>
         <h2>{u.othersTitle}</h2>
-        <ul>{others.map((c) => <li><a href={countryUrl(lang, c)}>{c.data.name}</a></li>)}</ul>
+        <ul>{others.map((c) => <li><Flag code={c.data.flag} size={20} /> <a href={countryUrl(lang, c)}>{c.data.name}</a></li>)}</ul>
       </>)}
 
       <p class="trust">{u.checked}: {checked}. {u.sources}: {d.sources.map((s, i) => <>{i > 0 && ', '}<a href={s.url} rel="noopener">{s.label}</a></>)}.</p>
@@ -88,6 +97,12 @@ const checked = d.checkedOn.toLocaleDateString(lang, { day: 'numeric', month: 'l
   </div>
 </Base>
 <style>
+  .country-hero :global(.flag) { margin: 0 auto 1.5rem; }
+  .banner { position: relative; margin: 0; }
+  .banner img { display: block; width: 100%; height: clamp(150px, 20vw, 300px); object-fit: cover; }
+  .banner figcaption { position: absolute; right: .75rem; bottom: .6rem; padding: .15rem .6rem; border-radius: 999px; background: rgba(31, 42, 35, .7); color: #fff; font-size: .72rem; }
+  .banner a { color: #fff; text-decoration: none; }
+  .banner a:hover { text-decoration: underline; }
   .crumbs span[aria-hidden] { margin-inline: .35rem; }
   .country blockquote { margin-top: .75rem; }
   .crumbs { font-size: .9rem; color: var(--muted); margin-bottom: 1.75rem; }
@@ -95,5 +110,6 @@ const checked = d.checkedOn.toLocaleDateString(lang, { day: 'numeric', month: 'l
   .country .narrow { margin-inline: auto; }
   .country .narrow > h2:first-child { margin-top: 0; }
   .country h3 { margin-top: 2.25rem; }
+  .country li :global(.flag) { display: inline-block; vertical-align: -1px; margin-right: .3rem; border-radius: 2px; }
   .country .trust { margin-top: 3rem; }
 </style>

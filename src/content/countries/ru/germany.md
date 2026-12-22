@@ -3,6 +3,14 @@ ready: false
 order: 1
 urlSlug: germaniya
 crisisCountry: Germany
+flag: DE
+banner:
+  image: berlin
+  alt: "Закат над Шпрее в Берлине: скульптура Molecule Man и телебашня вдали"
+  author: "Ansgar Koreng"
+  authorUrl: "https://commons.wikimedia.org/wiki/File:Sonnenuntergang_an_der_Spree,_Berlin,_1705252151,_ako.jpg"
+  license: "CC BY-SA 4.0"
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 primaryQuery: "русскоязычный психолог в Германии"
 name: "Германия"
 title: "Психологическая поддержка на русском в Германии | Нина"

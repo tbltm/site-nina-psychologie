@@ -1,6 +1,7 @@
 ---
 // Page d'ensemble « Ukrainiens à l'étranger » : /uk/za-kordonom/ et /ru/za-rubezhom/
 import Base from '../../../layouts/Base.astro';
+import Flag from '../../../components/Flag.astro';
 import { countryLocales, countryUi, countryUrl, hubUrl, visibleCountries, visibleHub, type CountryLocale } from '../../../i18n/countries';
 import type { Locale } from '../../../i18n/config';
 
@@ -30,7 +31,7 @@ for (const l of countryLocales) if (await visibleHub(l)) alternates[l] = hubUrl(
         <h2>{u.countriesTitle}</h2>
         <ul class="tcards country-cards">
           {countries.map((c) => (
-            <li><h3><a href={countryUrl(lang, c)}>{c.data.name}</a></h3><p>{c.data.teaser}</p></li>
+            <li><Flag code={c.data.flag} size={40} /><h3><a href={countryUrl(lang, c)}>{c.data.name}</a></h3><p>{c.data.teaser}</p></li>
           ))}
         </ul>
       </section>
@@ -46,5 +47,6 @@ for (const l of countryLocales) if (await visibleHub(l)) alternates[l] = hubUrl(
   .country-cards h3 a { font-size: 1.3rem; font-weight: 500; }
   .country-cards { justify-content: start; margin-top: 0; padding: 0; }
   .country-cards li { margin: 0; }
+  .country-cards :global(.flag) { margin-bottom: 1.1rem; }
   .country-cards p { margin: 0; }
 </style>

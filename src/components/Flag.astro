@@ -1,0 +1,14 @@
+---
+// Drapeau d'un pays (code ISO), dessin du paquet country-flag-icons (licence MIT), intégré à la page.
+// Décoratif : le nom du pays est toujours écrit à côté.
+import * as flags from 'country-flag-icons/string/3x2';
+interface Props { code: string; size?: number }
+const { code, size = 40 } = Astro.props;
+const svg = (flags as Record<string, string>)[code];
+if (!svg) throw new Error(`Drapeau inconnu : ${code}`);
+---
+<span class="flag" aria-hidden="true" style={`width:${size}px`} set:html={svg} />
+<style>
+  .flag { display: block; line-height: 0; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(31, 42, 35, .12); }
+  .flag :global(svg) { display: block; width: 100%; height: auto; }
+</style>

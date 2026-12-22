@@ -63,6 +63,9 @@ const countries = defineCollection({
     order: z.number(),
     urlSlug: z.string().regex(/^[a-z-]+$/), // adresse de la page (« slug » est réservé par Astro : il remplacerait l'identifiant)
     crisisCountry: z.string(), // nom du pays dans src/data/crisis-lines.ts
+    flag: z.string().regex(/^[A-Z]{2}$/), // code ISO du pays, ex. DE : affiche son drapeau
+    // Photo de la capitale : bandeau fin avant le tableau. Fichiers -960 et -1920 dans public/images/pays/ (voir README)
+    banner: z.object({ image: z.string(), alt: z.string(), author: z.string(), authorUrl: z.url(), license: z.string(), licenseUrl: z.url() }).optional(),
     primaryQuery: z.string(), // la recherche Google que vise cette page, et aucune autre
     name: z.string(), // « Німеччина »
     title: z.string().max(60),

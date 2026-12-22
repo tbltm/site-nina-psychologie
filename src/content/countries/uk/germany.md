@@ -3,6 +3,14 @@ ready: false
 order: 1
 urlSlug: nimechchyna
 crisisCountry: Germany
+flag: DE
+banner:
+  image: berlin
+  alt: "Захід сонця над Шпрее в Берліні: скульптура Molecule Man і телевежа вдалині"
+  author: "Ansgar Koreng"
+  authorUrl: "https://commons.wikimedia.org/wiki/File:Sonnenuntergang_an_der_Spree,_Berlin,_1705252151,_ako.jpg"
+  license: "CC BY-SA 4.0"
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 primaryQuery: "психолог українською в Німеччині"
 name: "Німеччина"
 title: "Психологічна підтримка українською в Німеччині | Ніна"
