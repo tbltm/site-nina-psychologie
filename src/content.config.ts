@@ -49,4 +49,61 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { pages };
+const sources = z.array(z.object({ label: z.string(), url: z.url() }));
+
+/**
+ * Une page pays = un fichier par langue : src/content/countries/<uk|ru|en>/<pays>.md
+ * Le même nom de fichier dans les trois langues relie les versions entre elles (hreflang).
+ * Tout ce qui est ici doit être propre au pays. Contrôle : npm run check:countries
+ */
+const countries = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/countries' }),
+  schema: z.object({
+    ready: z.boolean(), // false = brouillon, visible seulement sur la préversion
+    order: z.number(),
+    urlSlug: z.string().regex(/^[a-z-]+$/), // adresse de la page (« slug » est réservé par Astro : il remplacerait l'identifiant)
+    crisisCountry: z.string(), // nom du pays dans src/data/crisis-lines.ts
+    flag: z.string().regex(/^[A-Z]{2}$/), // code ISO du pays, ex. DE : affiche son drapeau
+    // Photo de la capitale : bandeau fin avant le tableau. Fichiers -960 et -1920 dans public/images/pays/ (voir README)
+    banner: z.object({ image: z.string(), alt: z.string(), author: z.string(), authorUrl: z.url(), license: z.string(), licenseUrl: z.url() }).optional(),
+    primaryQuery: z.string(), // la recherche Google que vise cette page, et aucune autre
+    name: z.string(), // « Німеччина »
+    title: z.string().max(60),
+    description: z.string().max(160),
+    heading: z.string(),
+    intro: z.string(),
+    teaser: z.string(), // phrase affichée sur la page d'ensemble
+    facts: z.array(z.object({ label: z.string(), value: z.string() })).min(4),
+    livedTitle: z.string(),
+    livedIntro: z.string(),
+    lived: z.array(z.object({ title: z.string(), quote: z.string(), text: z.string() })).min(3).max(5),
+    careTitle: z.string(),
+    careIntro: z.string(),
+    care: z.array(z.object({ title: z.string(), text: z.string() })).min(3),
+    careOutro: z.string(),
+    faqTitle: z.string(),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).min(4), // questions propres au pays uniquement
+    ctaTitle: z.string(),
+    ctaSub: z.string(),
+    checkedOn: z.coerce.date(),
+    sources: sources.min(2),
+  }),
+});
+
+/** Page d'ensemble « Ukrainiens à l'étranger » : les thèmes communs à tous les pays vivent ici, et seulement ici. */
+const countryHub = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/country-hub' }),
+  schema: z.object({
+    ready: z.boolean(),
+    title: z.string().max(60),
+    description: z.string().max(160),
+    heading: z.string(),
+    intro: z.string(),
+    themesTitle: z.string(),
+    themes: z.array(z.object({ title: z.string(), quote: z.string(), text: z.string() })).min(4),
+    ctaTitle: z.string(),
+    ctaSub: z.string(),
+  }),
+});
+
+export const collections = { pages, countries, countryHub };

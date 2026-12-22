@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { locales, pages, pageUrl, localeNames } from '../i18n/config';
+import { visibleHub, visibleCountries, hubUrl, countryUrl } from '../i18n/countries';
 
 // Résumé du site pour les assistants (convention llms.txt), généré depuis le contenu.
 export const GET: APIRoute = async ({ site }) => {
@@ -11,6 +12,11 @@ export const GET: APIRoute = async ({ site }) => {
     for (const page of pages) {
       const e = all.find((x) => x.id === `${lang}/${page || 'home'}`);
       if (e) lines.push(`- [${e.data.heading}](${new URL(pageUrl(lang, page), site).href}): ${e.data.description}`);
+    }
+    const hub = await visibleHub(lang);
+    if (hub) {
+      lines.push(`- [${hub.data.heading}](${new URL(hubUrl(lang), site).href}): ${hub.data.description}`);
+      for (const c of await visibleCountries(lang)) lines.push(`- [${c.data.heading}](${new URL(countryUrl(lang, c), site).href}): ${c.data.description}`);
     }
     lines.push('');
   }

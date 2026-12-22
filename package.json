@@ -7,12 +7,14 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "check:countries": "astro build && node scripts/check-countries.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource/inter": "^5.3.2",
     "@fontsource/lora": "^5.3.1",
-    "astro": "^7.5.0"
+    "astro": "^7.5.0",
+    "country-flag-icons": "^1.6.20"
   }
 }

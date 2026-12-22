@@ -1,0 +1,52 @@
+---
+// Page d'ensemble « Ukrainiens à l'étranger » : /uk/za-kordonom/, /ru/za-rubezhom/ et /en/ukrainians-abroad/
+import Base from '../../../layouts/Base.astro';
+import Flag from '../../../components/Flag.astro';
+import { countryUi, countryUrl, hubUrl, visibleCountries, visibleHub } from '../../../i18n/countries';
+import { locales, type Locale } from '../../../i18n/config';
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const lang of locales) {
+    if (await visibleHub(lang)) out.push({ params: { lang, hub: countryUi[lang].hubSlug }, props: { lang } });
+  }
+  return out;
+}
+const { lang } = Astro.props as { lang: Locale };
+const d = (await visibleHub(lang))!.data;
+const u = countryUi[lang];
+const countries = await visibleCountries(lang);
+const alternates: Partial<Record<Locale, string>> = {};
+for (const l of locales) if (await visibleHub(l)) alternates[l] = hubUrl(l);
+---
+<Base lang={lang} title={d.title} description={d.description} path={hubUrl(lang)} alternates={alternates}
+  crumbs={[{ name: u.hubLabel, path: hubUrl(lang) }]} cta={{ title: d.ctaTitle, sub: d.ctaSub, note: u.ctaNote }}>
+  <div class="wrap prose">
+    <div class="narrow">
+      <h1>{d.heading}</h1>
+      <p class="lead">{d.intro}</p>
+    </div>
+    {countries.length > 0 && (
+      <section>
+        <h2>{u.countriesTitle}</h2>
+        <ul class="tcards country-cards">
+          {countries.map((c) => (
+            <li><Flag code={c.data.flag} size={40} /><h3><a href={countryUrl(lang, c)}>{c.data.name}</a></h3><p>{c.data.teaser}</p></li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <section class="narrow">
+      <h2>{d.themesTitle}</h2>
+      {d.themes.map((x) => (<><h3 class="theme">{x.title}</h3><blockquote>{x.quote}</blockquote><p>{x.text}</p></>))}
+    </section>
+  </div>
+</Base>
+<style>
+  .theme { margin-top: 2.5rem; margin-bottom: .75rem; }
+  .country-cards h3 a { font-size: 1.3rem; font-weight: 500; }
+  .country-cards { justify-content: start; margin-top: 0; padding: 0; }
+  .country-cards li { margin: 0; }
+  .country-cards :global(.flag) { margin-bottom: 1.1rem; }
+  .country-cards p { margin: 0; }
+</style>
