@@ -22,10 +22,10 @@ npm run build    # génère le site dans dist/
 
 ## Pages par pays
 
-Une page par pays d'accueil, en ukrainien et en russe seulement, sous une page d'ensemble : `/uk/za-kordonom/nimechchyna/`, `/ru/za-rubezhom/germaniya/`.
+Une page par pays d'accueil, en ukrainien, en russe et en anglais, sous une page d'ensemble : `/uk/za-kordonom/nimechchyna/`, `/ru/za-rubezhom/germaniya/`, `/en/ukrainians-abroad/germany/`. Les pages anglaises précisent que les séances se tiennent en ukrainien ou en russe.
 
 Ajouter un pays :
-1. Créer `src/content/countries/uk/<pays>.md` et `src/content/countries/ru/<pays>.md` (même nom de fichier, c'est ce qui relie les deux langues). `germany.md` montre la structure, mais ne pas recopier son texte.
+1. Créer `src/content/countries/<langue>/<pays>.md` pour `uk`, `ru` et `en` (même nom de fichier, c'est ce qui relie les langues ; le contrôle refuse un pays incomplet). `germany.md` montre la structure, mais ne pas recopier son texte.
 2. Choisir une `primaryQuery` qu'aucune autre page ne vise (le build échoue en cas de doublon) et vérifier que le pays existe dans `src/data/crisis-lines.ts`.
    Renseigner `flag` (code ISO, ex. `DE`) : le drapeau s'affiche tout seul. Pour le bandeau, `banner` attend une photo de la capitale au format 4:1, en deux tailles : `public/images/pays/<nom>-1920.webp` (1920 × 480) et `<nom>-960.webp` (960 × 240). N'utiliser que des photos libres, avec l'auteur et la licence, affichés sur l'image.
 3. Lancer `npm run check:countries` : chaque page doit avoir au moins 700 mots et 70 % de texte introuvable sur les autres pages pays et la page d'ensemble.

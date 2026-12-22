@@ -1,23 +1,23 @@
 ---
-// Page d'ensemble « Ukrainiens à l'étranger » : /uk/za-kordonom/ et /ru/za-rubezhom/
+// Page d'ensemble « Ukrainiens à l'étranger » : /uk/za-kordonom/, /ru/za-rubezhom/ et /en/ukrainians-abroad/
 import Base from '../../../layouts/Base.astro';
 import Flag from '../../../components/Flag.astro';
-import { countryLocales, countryUi, countryUrl, hubUrl, visibleCountries, visibleHub, type CountryLocale } from '../../../i18n/countries';
-import type { Locale } from '../../../i18n/config';
+import { countryUi, countryUrl, hubUrl, visibleCountries, visibleHub } from '../../../i18n/countries';
+import { locales, type Locale } from '../../../i18n/config';
 
 export async function getStaticPaths() {
   const out = [];
-  for (const lang of countryLocales) {
+  for (const lang of locales) {
     if (await visibleHub(lang)) out.push({ params: { lang, hub: countryUi[lang].hubSlug }, props: { lang } });
   }
   return out;
 }
-const { lang } = Astro.props as { lang: CountryLocale };
+const { lang } = Astro.props as { lang: Locale };
 const d = (await visibleHub(lang))!.data;
 const u = countryUi[lang];
 const countries = await visibleCountries(lang);
 const alternates: Partial<Record<Locale, string>> = {};
-for (const l of countryLocales) if (await visibleHub(l)) alternates[l] = hubUrl(l);
+for (const l of locales) if (await visibleHub(l)) alternates[l] = hubUrl(l);
 ---
 <Base lang={lang} title={d.title} description={d.description} path={hubUrl(lang)} alternates={alternates}
   crumbs={[{ name: u.hubLabel, path: hubUrl(lang) }]} cta={{ title: d.ctaTitle, sub: d.ctaSub, note: u.ctaNote }}>

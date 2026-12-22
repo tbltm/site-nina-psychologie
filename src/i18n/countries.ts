@@ -1,14 +1,11 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
-import { preview, type Locale } from './config';
+import { locales, preview, type Locale } from './config';
 
 /**
- * Pages par pays : ukrainien et russe seulement (Nina ne consulte pas en anglais).
+ * Pages par pays, en trois langues : chaque pays doit exister en ukrainien, en russe et en anglais.
+ * Les pages anglaises précisent que les séances se tiennent en ukrainien ou en russe.
  * Page d'ensemble : /uk/za-kordonom/ ; page pays : /uk/za-kordonom/nimechchyna/
  */
-export const countryLocales = ['uk', 'ru'] as const;
-export type CountryLocale = (typeof countryLocales)[number];
-export const isCountryLocale = (lang: Locale): lang is CountryLocale => (countryLocales as readonly string[]).includes(lang);
-
 /** Libellés et blocs communs à toutes les pages pays. À garder courts : tout le reste doit être propre au pays. */
 export const countryUi = {
   uk: {
@@ -53,15 +50,36 @@ export const countryUi = {
     checked: 'Проверено',
     ctaNote: 'Готовиться не нужно. Остановиться можно в любой момент.',
   },
-} satisfies Record<CountryLocale, unknown>;
+  en: {
+    hubSlug: 'ukrainians-abroad',
+    hubLabel: 'For Ukrainians abroad',
+    allCountries: 'All countries',
+    crumbs: 'You are here',
+    factsTitle: 'At a glance',
+    themesLink: 'On homesickness, doubts and life between two countries',
+    aboutTitle: 'Who you will be talking to',
+    about: 'My name is Nina. I studied psychology at Nizhyn State University in Ukraine, I work with cognitive behavioural therapy (CBT) tools, and I live in emigration myself.',
+    aboutLink: 'More about me',
+    pricingLink: 'How sessions work and what they cost',
+    crisisTitle: 'If you need help right now',
+    crisisIntro: 'I do not handle emergencies. If you or someone near you is in danger, call:',
+    emergency: 'Emergency services',
+    helpline: 'Helpline',
+    othersTitle: 'Other countries',
+    countriesTitle: 'Choose your country',
+    sources: 'Sources',
+    checked: 'Checked',
+    ctaNote: 'No need to prepare. You can stop at any time.',
+  },
+} satisfies Record<Locale, unknown>;
 
 export type Country = CollectionEntry<'countries'>;
 export const countryKey = (c: Country) => c.id.split('/')[1];
-export const hubUrl = (lang: CountryLocale) => `/${lang}/${countryUi[lang].hubSlug}/`;
-export const countryUrl = (lang: CountryLocale, c: Country) => `${hubUrl(lang)}${c.data.urlSlug}/`;
+export const hubUrl = (lang: Locale) => `/${lang}/${countryUi[lang].hubSlug}/`;
+export const countryUrl = (lang: Locale, c: Country) => `${hubUrl(lang)}${c.data.urlSlug}/`;
 
 /** Les brouillons (ready: false) n'existent que sur la préversion : au lancement, ils disparaissent du site. */
-export async function visibleCountries(lang?: CountryLocale): Promise<Country[]> {
+export async function visibleCountries(lang?: Locale): Promise<Country[]> {
   const all = await getCollection('countries', (c) => (c.data.ready || preview) && (!lang || c.id.startsWith(`${lang}/`)));
   const seen = new Map<string, string>();
   for (const c of all) {
@@ -73,26 +91,17 @@ export async function visibleCountries(lang?: CountryLocale): Promise<Country[]>
   return all.sort((a, b) => a.data.order - b.data.order);
 }
 
-/** Liens du pied de page vers toutes les pages pays. En anglais, où elles n'existent pas, on renvoie vers l'ukrainien. */
+/** Liens du pied de page vers toutes les pages pays, dans la langue de la page. */
 export async function footerCountries(lang: Locale) {
-  const target: CountryLocale = isCountryLocale(lang) ? lang : 'uk';
-  const names = new Intl.DisplayNames([lang], { type: 'region' });
-  const links = (await visibleCountries(target)).map((c) => ({
-    flag: c.data.flag,
-    href: countryUrl(target, c),
-    name: isCountryLocale(lang) ? c.data.name : names.of(c.data.flag)!,
-  }));
   return {
-    links,
-    target,
-    hub: (await visibleHub(target)) ? hubUrl(target) : undefined,
-    title: isCountryLocale(lang) ? countryUi[lang].hubLabel : 'For Ukrainians abroad (in Ukrainian)',
-    all: isCountryLocale(lang) ? countryUi[lang].allCountries : 'All countries',
+    links: (await visibleCountries(lang)).map((c) => ({ flag: c.data.flag, href: countryUrl(lang, c), name: c.data.name })),
+    hub: (await visibleHub(lang)) ? hubUrl(lang) : undefined,
+    title: countryUi[lang].hubLabel,
+    all: countryUi[lang].allCountries,
   };
 }
 
 export async function visibleHub(lang: Locale) {
-  if (!isCountryLocale(lang)) return undefined;
   const hub = await getEntry('countryHub', lang);
   return hub && (hub.data.ready || preview) ? hub : undefined;
 }

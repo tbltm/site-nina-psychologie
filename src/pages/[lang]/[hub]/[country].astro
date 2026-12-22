@@ -3,26 +3,26 @@
 import Base from '../../../layouts/Base.astro';
 import Flag from '../../../components/Flag.astro';
 import { crisisLines } from '../../../data/crisis-lines';
-import { contact, pageUrl, ui, type Locale } from '../../../i18n/config';
-import { countryKey, countryLocales, countryUi, countryUrl, hubUrl, visibleCountries, visibleHub, type Country, type CountryLocale } from '../../../i18n/countries';
+import { contact, locales, pageUrl, ui, type Locale } from '../../../i18n/config';
+import { countryKey, countryUi, countryUrl, hubUrl, visibleCountries, visibleHub, type Country } from '../../../i18n/countries';
 
 export async function getStaticPaths() {
   const out = [];
-  for (const lang of countryLocales) {
+  for (const lang of locales) {
     for (const entry of await visibleCountries(lang)) {
       out.push({ params: { lang, hub: countryUi[lang].hubSlug, country: entry.data.urlSlug }, props: { lang, entry } });
     }
   }
   return out;
 }
-const { lang, entry } = Astro.props as { lang: CountryLocale; entry: Country };
+const { lang, entry } = Astro.props as { lang: Locale; entry: Country };
 const d = entry.data;
 const u = countryUi[lang];
 const t = ui[lang];
 const path = countryUrl(lang, entry);
 const all = await visibleCountries();
 const alternates: Partial<Record<Locale, string>> = {};
-for (const l of countryLocales) {
+for (const l of locales) {
   const same = all.find((c) => c.id === `${l}/${countryKey(entry)}`);
   if (same) alternates[l] = countryUrl(l, same);
 }
@@ -110,6 +110,7 @@ const checked = d.checkedOn.toLocaleDateString(lang, { day: 'numeric', month: 'l
   .country .narrow { margin-inline: auto; }
   .country .narrow > h2:first-child { margin-top: 0; }
   .country h3 { margin-top: 2.25rem; }
+  .country li, .country details p { overflow-wrap: anywhere; }
   .country li :global(.flag) { display: inline-block; vertical-align: -1px; margin-right: .3rem; border-radius: 2px; }
   .country .trust { margin-top: 3rem; }
 </style>

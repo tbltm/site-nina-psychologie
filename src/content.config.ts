@@ -52,8 +52,8 @@ const pages = defineCollection({
 const sources = z.array(z.object({ label: z.string(), url: z.url() }));
 
 /**
- * Une page pays = un fichier par langue : src/content/countries/<uk|ru>/<pays>.md
- * Le même nom de fichier dans les deux langues relie les versions entre elles (hreflang).
+ * Une page pays = un fichier par langue : src/content/countries/<uk|ru|en>/<pays>.md
+ * Le même nom de fichier dans les trois langues relie les versions entre elles (hreflang).
  * Tout ce qui est ici doit être propre au pays. Contrôle : npm run check:countries
  */
 const countries = defineCollection({

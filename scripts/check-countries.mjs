@@ -2,7 +2,7 @@
 // Usage : npm run check:countries   (construit le site puis compare les pages d'une même langue)
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 
-const HUBS = { uk: 'za-kordonom', ru: 'za-rubezhom' };
+const HUBS = { uk: 'za-kordonom', ru: 'za-rubezhom', en: 'ukrainians-abroad' };
 const MIN_WORDS = 700; // mots dans le contenu principal
 const MIN_UNIQUE = 0.7; // part du texte introuvable sur les autres pages de la même langue
 const N = 5; // longueur des suites de mots comparées
@@ -17,6 +17,16 @@ const read = (file) => {
 };
 
 let errors = 0;
+
+// Chaque pays doit exister dans toutes les langues, avec le même réglage « ready ».
+const DIR = 'src/content/countries';
+const files = Object.fromEntries(Object.keys(HUBS).map((l) => [l, existsSync(`${DIR}/${l}`) ? readdirSync(`${DIR}/${l}`).filter((f) => f.endsWith('.md')) : []]));
+for (const f of [...new Set(Object.values(files).flat())].sort()) {
+  const missing = Object.keys(HUBS).filter((l) => !files[l].includes(f));
+  const ready = new Set(Object.keys(HUBS).filter((l) => files[l].includes(f)).map((l) => readFileSync(`${DIR}/${l}/${f}`, 'utf8').match(/^ready: (\w+)/m)?.[1]));
+  if (missing.length) { errors++; console.log(`✗ ${f} : version manquante (${missing.join(', ')})`); }
+  if (ready.size > 1) { errors++; console.log(`✗ ${f} : « ready » différent selon la langue, une version manquerait au lancement`); }
+}
 for (const [lang, hub] of Object.entries(HUBS)) {
   const root = `dist/${lang}/${hub}`;
   if (!existsSync(root)) continue;

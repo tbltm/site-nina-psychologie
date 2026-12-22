@@ -437,8 +437,8 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
           <div class="foot-abroad">
             <p class="foot-title" id="foot-abroad">{abroad.title}</p>
             <ul>
-              {abroad.links.map((c) => <li><a href={c.href} hreflang={abroad.target}><Flag code={c.flag} size={22} />{c.name}</a></li>)}
-              {abroad.hub && <li><a class="foot-all" href={abroad.hub} hreflang={abroad.target}>{abroad.all} <span aria-hidden="true">→</span></a></li>}
+              {abroad.links.map((c) => <li><a href={c.href}><Flag code={c.flag} size={22} />{c.name}</a></li>)}
+              {abroad.hub && <li><a class="foot-all" href={abroad.hub}>{abroad.all} <span aria-hidden="true">→</span></a></li>}
             </ul>
           </div>
         </nav>
