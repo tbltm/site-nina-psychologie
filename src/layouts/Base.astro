@@ -297,7 +297,7 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .qfull { position: relative; overflow: hidden; display: grid; place-items: center; padding: var(--space) 1.5rem; background: var(--accent); color: #fff; text-align: center; }
       .qfull-in { position: relative; z-index: 1; margin: 0; max-width: 54rem; }
       .qfull .eyebrow { color: #fff; }
-      .qfull .eyebrow::before { background: #e9b48a; }
+      .qfull .eyebrow::before { content: none; }
       .qfull blockquote { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 4.3vw, 3.4rem); line-height: 1.22; letter-spacing: -.01em; }
       .qfull figcaption { margin: 1.75rem auto 0; max-width: 40rem; color: rgba(255,255,255,.85); font-size: 1.1rem; }
       /* Boutons d'action en sauge foncée ; le corail #ef8b5c sert uniquement aux accents (pastilles, icônes, numéros, traits). */
@@ -306,7 +306,7 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .btn.alt { background: #fff; color: var(--ink); border-color: var(--line); }
       .btn.alt:hover { background: #fff; border-color: var(--accent-dark); }
       .deep .btn.alt { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
-      .eyebrow::before, .qfull .eyebrow::before { background: var(--punch); }
+      .eyebrow::before { background: var(--punch); }
       .langs a[aria-current] { background: var(--accent-dark); color: #fff; }
       .tcards .icon, .sub .icon { color: var(--punch-dark); }
       .reassure li::before { background: rgba(239, 139, 92, .18); color: #b9532a; }
