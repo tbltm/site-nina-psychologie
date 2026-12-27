@@ -31,7 +31,7 @@ export const ui = {
     skip: 'Перейти до змісту',
     languages: 'Мова',
     ctaBand: { title: 'TODO', sub: 'TODO', note: 'TODO' },
-    footer: { tagline: 'TODO', site: 'Сайт', contact: "Зв'язок", info: 'Інформація', follow: 'Соцмережі', form: 'Форма звʼязку', rights: 'Усі права захищені.' },
+    footer: { tagline: 'Психологічна підтримка онлайн українською та російською для тих, хто переживає складний період у житті.', site: 'Сайт', contact: "Зв'язок", info: 'Інформація', follow: 'Соцмережі', form: 'Форма звʼязку', rights: 'Усі права захищені.' },
     form: { name: "Ім'я", email: 'Email', message: 'Повідомлення', send: 'Надіслати', privacy: 'Не вказуйте медичних даних у цьому повідомленні.' },
   },
   ru: {
@@ -42,7 +42,7 @@ export const ui = {
     languages: 'Язык',
     ctaBand: { title: 'TODO', sub: 'TODO', note: 'TODO' },
     ctaBand: { title: 'TODO', sub: 'TODO', note: 'TODO' },
-    footer: { tagline: 'TODO', site: 'Сайт', contact: 'Связь', info: 'Информация', follow: 'Соцсети', form: 'Форма связи', rights: 'Все права защищены.' },
+    footer: { tagline: 'Психологическая поддержка онлайн на украинском и русском для тех, кто переживает трудный период в жизни.', site: 'Сайт', contact: 'Связь', info: 'Информация', follow: 'Соцсети', form: 'Форма связи', rights: 'Все права защищены.' },
     form: { name: 'Имя', email: 'Email', message: 'Сообщение', send: 'Отправить', privacy: 'Пожалуйста, не указывайте медицинские данные в этом сообщении.' },
   },
   en: {

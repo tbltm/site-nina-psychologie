@@ -20,6 +20,19 @@ npm run build    # génère le site dans dist/
 | Nom de domaine | `SITE` dans `astro.config.mjs` |
 | En-tête SEO, données structurées, mise en page | `src/layouts/Base.astro` |
 
+## Pages par pays
+
+Une page par pays d'accueil, en ukrainien, en russe et en anglais, sous une page d'ensemble : `/uk/za-kordonom/nimechchyna/`, `/ru/za-rubezhom/germaniya/`, `/en/ukrainians-abroad/germany/`. Les pages anglaises précisent que les séances se tiennent en ukrainien ou en russe.
+
+Ajouter un pays :
+1. Créer `src/content/countries/<langue>/<pays>.md` pour `uk`, `ru` et `en` (même nom de fichier, c'est ce qui relie les langues ; le contrôle refuse un pays incomplet). `germany.md` montre la structure, mais ne pas recopier son texte.
+2. Choisir une `primaryQuery` qu'aucune autre page ne vise (le build échoue en cas de doublon) et vérifier que le pays existe dans `src/data/crisis-lines.ts`.
+   Renseigner `flag` (code ISO, ex. `DE`) : le drapeau s'affiche tout seul. Pour le bandeau, `banner` attend une photo de la capitale au format 4:1, en deux tailles : `public/images/pays/<nom>-1920.webp` (1920 × 480) et `<nom>-960.webp` (960 × 240). N'utiliser que des photos libres, avec l'auteur et la licence, affichés sur l'image.
+3. Lancer `npm run check:countries` : chaque page doit avoir au moins 700 mots et 70 % de texte introuvable sur les autres pages pays et la page d'ensemble.
+4. Après relecture par Nina, passer `ready` à `true`. Les brouillons (`ready: false`) sont visibles sur la préversion et disparaissent au lancement. La page d'ensemble a le même réglage, dans `src/content/country-hub/`.
+
+Les thèmes communs à toutes les émigrations (mal du pays, rester ou rentrer…) vivent sur la page d'ensemble, pas sur les pages pays. Les faits sont datés par `checkedOn` : les revérifier deux fois par an.
+
 ## SEO et GEO déjà en place
 
 - Une URL par langue (`/uk/`, `/ru/`, `/en/`), balises `hreflang` croisées + `x-default`, `canonical`.

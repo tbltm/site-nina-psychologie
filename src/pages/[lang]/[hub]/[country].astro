@@ -1,0 +1,116 @@
+---
+// Page pays : /uk/za-kordonom/<pays>/. Contenu : src/content/countries/<langue>/<pays>.md
+import Base from '../../../layouts/Base.astro';
+import Flag from '../../../components/Flag.astro';
+import { crisisLines } from '../../../data/crisis-lines';
+import { contact, locales, pageUrl, ui, type Locale } from '../../../i18n/config';
+import { countryKey, countryUi, countryUrl, hubUrl, visibleCountries, visibleHub, type Country } from '../../../i18n/countries';
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const lang of locales) {
+    for (const entry of await visibleCountries(lang)) {
+      out.push({ params: { lang, hub: countryUi[lang].hubSlug, country: entry.data.urlSlug }, props: { lang, entry } });
+    }
+  }
+  return out;
+}
+const { lang, entry } = Astro.props as { lang: Locale; entry: Country };
+const d = entry.data;
+const u = countryUi[lang];
+const t = ui[lang];
+const path = countryUrl(lang, entry);
+const all = await visibleCountries();
+const alternates: Partial<Record<Locale, string>> = {};
+for (const l of locales) {
+  const same = all.find((c) => c.id === `${l}/${countryKey(entry)}`);
+  if (same) alternates[l] = countryUrl(l, same);
+}
+const others = all.filter((c) => c.id.startsWith(`${lang}/`) && c.id !== entry.id);
+const hub = await visibleHub(lang);
+const crisis = crisisLines.find((c) => c.country === d.crisisCountry);
+if (!crisis) throw new Error(`Pays absent de src/data/crisis-lines.ts : ${d.crisisCountry}`);
+const crumbs = [...(hub ? [{ name: u.hubLabel, path: hubUrl(lang) }] : []), { name: d.name, path }];
+const checked = d.checkedOn.toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base lang={lang} title={d.title} description={d.description} path={path} alternates={alternates} crumbs={crumbs}
+  faq={d.faq} areaServed={d.crisisCountry} cta={{ title: d.ctaTitle, sub: d.ctaSub, note: u.ctaNote }}>
+  <section class="sand"><div class="wrap hero country-hero">
+    <nav class="crumbs" aria-label={u.crumbs}>
+      <a href={pageUrl(lang, '')}>{t.nav['']}</a> <span aria-hidden="true">/</span>
+      {hub && <><a href={hubUrl(lang)}>{u.hubLabel}</a> <span aria-hidden="true">/</span></>}
+      <span aria-current="page">{d.name}</span>
+    </nav>
+    <Flag code={d.flag} size={56} />
+    <h1>{d.heading}</h1>
+    <p class="lead">{d.intro}</p>
+    <div class="btns">
+      <a class="btn" href={contact.bookingUrl} rel="noopener">{t.cta}</a>
+      <a class="btn alt" href={contact.telegram} rel="noopener">{t.telegram}</a>
+    </div>
+  </div></section>
+  {d.banner && (
+    <figure class="banner">
+      <img src={`/images/pays/${d.banner.image}-1920.webp`} srcset={`/images/pays/${d.banner.image}-960.webp 960w, /images/pays/${d.banner.image}-1920.webp 1920w`}
+        sizes="100vw" width="1920" height="480" alt={d.banner.alt} decoding="async" fetchpriority="high" />
+      <figcaption><a href={d.banner.authorUrl} rel="noopener">{d.banner.license === 'Public domain' ? '' : '© '}{d.banner.author}</a>, <a href={d.banner.licenseUrl} rel="noopener license">{d.banner.license}</a></figcaption>
+    </figure>
+  )}
+  <div class="wrap prose country">
+    <div class="narrow">
+      <h2>{u.factsTitle}</h2>
+      <table><tbody>{d.facts.map((f) => <tr><td>{f.label}</td><td>{f.value}</td></tr>)}</tbody></table>
+      <p><a href={pageUrl(lang, 'pricing')}>{u.pricingLink} →</a></p>
+
+      <h2>{d.livedTitle}</h2>
+      <p>{d.livedIntro}</p>
+      {d.lived.map((x) => (<><h3>{x.title}</h3><blockquote>{x.quote}</blockquote><p>{x.text}</p></>))}
+      {hub && <p><a href={hubUrl(lang)}>{u.themesLink} →</a></p>}
+
+      <h2>{d.careTitle}</h2>
+      <p>{d.careIntro}</p>
+      <ul>{d.care.map((x) => <li><strong>{x.title}.</strong> {x.text}</li>)}</ul>
+      <p>{d.careOutro}</p>
+
+      <h2>{u.aboutTitle}</h2>
+      <p>{u.about} <a href={pageUrl(lang, 'about')}>{u.aboutLink} →</a></p>
+
+      <section class="faq">
+        <h2>{d.faqTitle}</h2>
+        {d.faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+      </section>
+
+      <h2>{u.crisisTitle}</h2>
+      <div class="urgent">
+        <p>{u.crisisIntro}</p>
+        <p><strong>{u.emergency}:</strong> {crisis.emergency}</p>
+        <p><strong>{u.helpline}:</strong> {crisis.lines}</p>
+      </div>
+
+      {others.length > 0 && (<>
+        <h2>{u.othersTitle}</h2>
+        <ul>{others.map((c) => <li><Flag code={c.data.flag} size={20} /> <a href={countryUrl(lang, c)}>{c.data.name}</a></li>)}</ul>
+      </>)}
+
+      <p class="trust">{u.checked}: {checked.replace(/\.$/, "")}. {u.sources}: {d.sources.map((s, i) => <>{i > 0 && ', '}<a href={s.url} rel="noopener">{s.label}</a></>)}.</p>
+    </div>
+  </div>
+</Base>
+<style>
+  .country-hero :global(.flag) { margin: 0 auto 1.5rem; }
+  .banner { position: relative; margin: 0; }
+  .banner img { display: block; width: 100%; height: clamp(150px, 20vw, 300px); object-fit: cover; }
+  .banner figcaption { position: absolute; right: .75rem; bottom: .6rem; padding: .15rem .6rem; border-radius: 999px; background: rgba(31, 42, 35, .7); color: #fff; font-size: .72rem; }
+  .banner a { color: #fff; text-decoration: none; }
+  .banner a:hover { text-decoration: underline; }
+  .crumbs span[aria-hidden] { margin-inline: .35rem; }
+  .country blockquote { margin-top: .75rem; }
+  .crumbs { font-size: .9rem; color: var(--muted); margin-bottom: 1.75rem; }
+  .country-hero .lead { max-width: 40rem; }
+  .country .narrow { margin-inline: auto; }
+  .country .narrow > h2:first-child { margin-top: 0; }
+  .country h3 { margin-top: 2.25rem; }
+  .country li, .country details p { overflow-wrap: anywhere; }
+  .country li :global(.flag) { display: inline-block; vertical-align: -1px; margin-right: .3rem; border-radius: 2px; }
+  .country .trust { margin-top: 3rem; }
+</style>

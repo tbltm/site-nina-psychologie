@@ -13,5 +13,9 @@
   // Envoi des emails du formulaire (Cloudflare Email Service). Adresses dans les variables MAIL_FROM et MAIL_TO,
   // à définir dans le tableau de bord Cloudflare (Settings > Variables), jamais dans ce fichier.
   "send_email": [{ "name": "EMAIL" }],
+  // Préversions des pull requests : Cloudflare exige de redéclarer ici les services utilisés.
+  "previews": {
+    "send_email": [{ "name": "EMAIL" }]
+  },
   "observability": { "enabled": false }
 }

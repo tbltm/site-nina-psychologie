@@ -31,6 +31,7 @@ export const crisisLines: CrisisLine[] = [
   { country: 'Slovenia', emergency: '112', lines: 'Samarijan: 116 123 · Klic v duševni stiski: 01 520 99 00' },
   { country: 'Spain', emergency: '112', lines: 'Línea 024: 024 · Teléfono de la Esperanza: 717 003 717' },
   { country: 'Sweden', emergency: '112', lines: 'Självmordslinjen: 90101' },
+  { country: 'United Kingdom', emergency: '999', lines: 'Samaritans: 116 123 · Shout: text SHOUT to 85258' },
   { country: 'United States', emergency: '911', lines: '988 Suicide & Crisis Lifeline: 988 (call or text)' },
   { country: 'Canada', emergency: '911', lines: '988 Suicide Crisis Helpline: 988 (call or text)' },
 ];
