@@ -14,7 +14,7 @@ const { lang, page } = Astro.props as { lang: Locale; page: PageKey };
 const entry = await getEntry('pages', `${lang}/${page || 'home'}`);
 if (!entry) throw new Error(`Contenu manquant : src/content/pages/${lang}/${page || 'home'}.md`);
 const { Content } = await render(entry);
-const { title, description, heading, faq, faqTitle, home, portrait } = entry.data;
+const { title, description, heading, faq, faqTitle, home, portrait, situations } = entry.data;
 const t = ui[lang];
 // Défilement des citations : chaque citation reste 6 s, fondu enchaîné de 1,2 s (la suivante apparaît
 // pendant que la précédente s'efface), léger glissement vertical et flou. Animation CSS pure.
@@ -142,6 +142,22 @@ const f = ui[lang].form;
           </figure>
         )}
         <div class="body"><Content /></div>
+      </div>
+      {situations && (
+        <div class="situations">
+          {situations.map((s, i) => (
+            <section class="situation">
+              <img src={s.image} alt={s.alt} width="800" height="600" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+              <div>
+                <h2 id={s.id}>{s.title}</h2>
+                <blockquote>{s.quote}</blockquote>
+                {s.text.map((para) => <p>{para}</p>)}
+              </div>
+            </section>
+          ))}
+        </div>
+      )}
+      <div class="narrow">
         {faq?.length && (
           <section class="faq">
             {faqTitle && <h2>{faqTitle}</h2>}

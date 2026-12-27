@@ -16,6 +16,19 @@ const pages = defineCollection({
     portrait: z.object({ src: z.string().optional(), alt: z.string() }).optional(),
     faqTitle: z.string().optional(),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
+    // Page Accompagnement : une situation = une image et un texte côte à côte, l'image passant d'un côté à l'autre.
+    situations: z
+      .array(
+        z.object({
+          id: z.string(), // ancre de la section, la même que dans les thèmes de l'accueil
+          title: z.string(),
+          image: z.string(), // ex. /images/support/crises.svg (dans public/), format 4:3
+          alt: z.string(),
+          quote: z.string(),
+          text: z.array(z.string()).min(1), // un élément = un paragraphe
+        }),
+      )
+      .optional(),
     // Blocs propres à la page d'accueil (direction artistique « Sable et sauge »).
     home: z
       .object({
