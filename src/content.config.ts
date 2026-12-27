@@ -32,13 +32,11 @@ const pages = defineCollection({
         topicsLimits: z.string().optional(), // ce que Nina ne prend pas en charge, affiché sous les cartes
         // icon : compass, suitcase, hourglass, knot, sprout ou leaf
         topics: z.array(z.object({ id: z.string(), title: z.string(), text: z.string(), icon: z.string() })).min(1), // id = ancre de la section sur la page Accompagnement
-        stepsEyebrow: z.string(),
         stepsTitle: z.string(),
         stepsIntro: z.string(),
         stepLabel: z.string(), // ex. « Step » : affiché « Step 1 », « Step 2 »…
         steps: z.array(z.object({ title: z.string(), text: z.string() })).min(3).max(4),
         stepsOutro: z.string().optional(),
-        aboutEyebrow: z.string(),
         aboutTitle: z.string(),
         aboutText: z.array(z.string()).min(1), // un élément = un paragraphe
         aboutPhoto: z.string().optional(), // ex. /images/nina.webp (dans public/) ; sinon emplacement vide

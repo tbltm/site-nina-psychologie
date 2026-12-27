@@ -5,7 +5,7 @@ heading: "When life feels stuck, you don't have to find the way alone"
 home:
   eyebrow: "Online · Ukrainian and Russian"
   intro: "Psychological support for people going through a difficult stage of life, at home or abroad."
-  quoteEyebrow: "You are not alone"
+  quoteEyebrow: "Does one of these sound like you?"
   quotes:
     - "“Everything has fallen apart and I don’t know where to start.”"
     - "“I’ve been here for years, but I still feel like I don’t belong anywhere.”"
@@ -42,7 +42,6 @@ home:
       title: "Self-confidence and your own path"
       text: "Trusting yourself again and choosing what really matters to you."
       icon: "brain"
-  stepsEyebrow: "Your first steps"
   stepsTitle: "How it works"
   stepsIntro: "A simple path, at your own pace. You decide at every stage whether to continue."
   stepLabel: "Step"
@@ -56,7 +55,6 @@ home:
     - title: "We continue together"
       text: "Regular sessions at your pace, adjusted as things change."
   stepsOutro: "You can pause or stop at any time, without having to explain why."
-  aboutEyebrow: "In a few words"
   aboutTitle: "I live in emigration myself"
   aboutText:
     - "I studied psychology at Nizhyn State University in Ukraine and work with a cognitive behavioural (CBT) approach: concrete, structured and focused on what you can change."

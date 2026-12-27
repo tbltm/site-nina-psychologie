@@ -19,7 +19,6 @@ home:
     - { id: "midlife", title: "TODO", text: "TODO", icon: "hourglass" }
     - { id: "stuck", title: "TODO", text: "TODO", icon: "knot" }
     - { id: "confidence", title: "TODO", text: "TODO", icon: "brain" }
-  stepsEyebrow: "TODO"
   stepsTitle: "TODO"
   stepsIntro: "TODO"
   stepLabel: "TODO"
@@ -29,7 +28,6 @@ home:
     - { title: "TODO", text: "TODO" }
     - { title: "TODO", text: "TODO" }
   stepsOutro: "TODO"
-  aboutEyebrow: "TODO"
   aboutTitle: "TODO"
   aboutText: ["TODO"]
   aboutPhotoAlt: "TODO"
