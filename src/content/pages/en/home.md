@@ -56,7 +56,6 @@ home:
     - title: "We continue together"
       text: "Regular sessions at your pace, adjusted as things change."
   stepsOutro: "You can pause or stop at any time, without having to explain why."
-  aboutEyebrow: "In a few words"
   aboutTitle: "I live in emigration myself"
   aboutText:
     - "I studied psychology at Nizhyn State University in Ukraine and work with a cognitive behavioural (CBT) approach: concrete, structured and focused on what you can change."
