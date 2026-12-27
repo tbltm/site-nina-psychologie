@@ -42,7 +42,6 @@ home:
       title: "Self-confidence and your own path"
       text: "Trusting yourself again and choosing what really matters to you."
       icon: "brain"
-  stepsEyebrow: "Your first steps"
   stepsTitle: "How it works"
   stepsIntro: "A simple path, at your own pace. You decide at every stage whether to continue."
   stepLabel: "Step"
