@@ -12,7 +12,7 @@ import SocialIcon from '../components/SocialIcon.astro';
 import Icon from '../components/Icon.astro';
 import Flag from '../components/Flag.astro';
 import { getEntry } from 'astro:content';
-import { preview, locales, hreflang, ogLocale, ui, pages, pageUrl, contact, defaultLocale, type Locale, type PageKey } from '../i18n/config';
+import { preview, locales, localeNames, localeShort, hreflang, ogLocale, ui, pages, pageUrl, contact, defaultLocale, type Locale, type PageKey } from '../i18n/config';
 import { footerCountries } from '../i18n/countries';
 
 interface Props {
@@ -159,7 +159,7 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .sub .icon { width: 22px; height: 18px; color: var(--accent); flex: none; }
       .sep { width: 1px; height: 1.6rem; background: var(--line); }
       .langs { display: flex; gap: 2px; list-style: none; margin: 0; padding: 3px; background: #fff; border: 1px solid var(--line); border-radius: 999px; }
-      .langs a { display: block; padding: .3rem .7rem; border-radius: 999px; text-decoration: none; color: var(--text); font-size: .78rem; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; }
+      .langs a { display: block; padding: .3rem .7rem; border-radius: 999px; text-decoration: none; color: var(--text); font-size: .85rem; font-weight: 500; }
       .langs a:hover { color: var(--ink); }
       .langs a[aria-current] { background: var(--accent); color: #fff; }
       @media (max-width: 960px) {
@@ -380,7 +380,7 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
           <span class="sep" aria-hidden="true"></span>
           <ul class="langs" aria-label={t.languages}>
             {locales.map((l) => (
-              <li><a href={alternates[l] ?? pageUrl(l, '')} hreflang={hreflang[l]} lang={l} aria-current={l === lang ? 'true' : undefined}>{l}</a></li>
+              <li><a href={alternates[l] ?? pageUrl(l, '')} hreflang={hreflang[l]} lang={l} aria-label={localeNames[l]} aria-current={l === lang ? 'true' : undefined}>{localeShort[l]}</a></li>
             ))}
           </ul>
           <span class="sep hide-m" aria-hidden="true"></span>

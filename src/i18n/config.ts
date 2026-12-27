@@ -14,6 +14,9 @@ export const localeNames: Record<Locale, string> = {
   en: 'English',
 };
 
+/** Forme courte affichée dans le sélecteur (« UK » se lirait « Royaume-Uni »). */
+export const localeShort: Record<Locale, string> = { uk: 'Укр', ru: 'Рус', en: 'Eng' };
+
 /** Code utilisé dans hreflang et og:locale. */
 export const hreflang: Record<Locale, string> = { uk: 'uk', ru: 'ru', en: 'en' };
 export const ogLocale: Record<Locale, string> = { uk: 'uk_UA', ru: 'ru_RU', en: 'en_US' };
