@@ -329,6 +329,17 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       /* Pages de contenu : listes, citations, tableau, encadré d'urgence. */
       .prose h1 { margin-bottom: 2rem; }
       .prose h2 { scroll-margin-top: 1.5rem; }
+      /* Page Accompagnement : image et texte côte à côte, en alternance ; image au-dessus du texte sur mobile */
+      .situations { display: grid; gap: clamp(3.5rem, 8vw, 6.5rem); margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+      .situation { display: grid; gap: 1.75rem; align-items: center; }
+      .situation img { display: block; width: 100%; height: auto; border-radius: var(--r-quote); }
+      .situation h2 { margin-top: 0; font-size: clamp(1.6rem, 3.2vw, 2.25rem); scroll-margin-top: 2rem; }
+      .situation p:last-child { margin-bottom: 0; }
+      @media (min-width: 800px) {
+        .situation { grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); }
+        .situation:nth-child(even) img { order: 2; }
+        .situation h2 { scroll-margin-top: 7rem; }
+      }
       .prose ul { padding-left: 1.2rem; } .prose li { margin-bottom: .6rem; }
       .prose li::marker { color: var(--punch); }
       .prose blockquote { margin: 0 0 1.25rem; padding-left: 1.1rem; border-left: 2px solid var(--punch); font-family: var(--serif); font-size: 1.3rem; line-height: 1.45; color: var(--ink); }
