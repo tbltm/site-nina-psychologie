@@ -337,7 +337,7 @@ const topics = (await getEntry('pages', `${lang}/home`))?.data.home?.topics ?? [
       .situation p:last-child { margin-bottom: 0; }
       @media (min-width: 800px) {
         .situation { grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); }
-        .situation:nth-child(even) img { order: 2; }
+        .situation:nth-child(odd) img { order: 2; }
         .situation h2 { scroll-margin-top: 7rem; }
       }
       .prose ul { padding-left: 1.2rem; } .prose li { margin-bottom: .6rem; }
